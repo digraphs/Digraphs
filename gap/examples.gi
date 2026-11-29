@@ -2046,6 +2046,7 @@ function(_, m)
   local D;
   D := MakeImmutable(KnuthDigraphCons(IsMutableDigraph, m));
   SetIsMultiDigraph(D, m = 1);
+  SetDigraphNrEdges(D, 3 * m ^ 3);
   return D;
 end);
 
