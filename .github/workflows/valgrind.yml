@@ -10,6 +10,7 @@ on:
     paths:
       - src/*.[hc]
       - .VERSION
+      - .github/workflows/valgrind.yml
 
 env:
   VALGRIND: valgrind --trace-children=yes --leak-check=full --error-exitcode=1
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   test-valgrind:
     name: Ubuntu / GAP stable-4.15 / valgrind
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - name: "Output g++ version . . ."
