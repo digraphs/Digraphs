@@ -2171,10 +2171,11 @@ true
   <Returns>A digraph.</Returns>
   <Description>
     If <A>edge</A> is a pair of vertices of <A>digraph</A>, or <A>src</A>
-    and <A>ran</A> are vertices of <A>digraph</A>, where <A>ran</A>
-    &lt;&gt; <A>src</A>, then this operation returns the digraph created
-    by contracting the edge specified by <A>edge</A> or <A>[src, ran]</A>,
-    introducing a single new vertex <C>v</C>.
+    and <A>ran</A> are vertices of <A>digraph</A>, where
+    <C>[<A>src</A>, <A>ran</A>]</C> is an edge of <A>digraph</A> and
+    <A>ran</A> &lt;&gt; <A>src</A>, then this operation returns the digraph
+    created by contracting the edge specified by <A>edge</A> or
+    <C>[<A>src</A>, <A>ran</A>]</C>, introducing a single new vertex <C>v</C>.
     <P/>
 
     Edges incident to <A>src</A> or <A>ran</A> become incident to <C>v</C>,
@@ -2182,23 +2183,26 @@ true
     common in- or out-neighbour, the corresponding edges are merged into a
     single in- or out-edge, respectively. Thus, the operation does not
     introduce multiple edges. Any existing loops at <A>src</A> or <A>ran</A>
-    become a single loop <C>[v, v]</C>. The edge <A>[src, ran]</A> and, if
-    it exists, the edge <C>[ran, src]</C> are removed. <P/>
+    become a single loop <C>[v, v]</C>. The edge
+    <C>[<A>src</A>, <A>ran</A>]</C> and, if it exists, the edge
+    <C>[<A>ran</A>, <A>src</A>]</C> are removed.
+    <P/>
 
     If <A>digraph</A> belongs to <Ref Filt="IsMutableDigraph"/>, it is
     modified in place and returned; otherwise, the operation returns a
     newly constructed digraph. The input <A>digraph</A> must not belong to
-    <Ref Filt="IsMultiDigraph"/>. <P/>
+    <Ref Prop="IsMultiDigraph"/>.
+    <P/>
 
     The label of the new vertex <C>v</C> is the list consisting of the labels
     assigned to <A>src</A> and <A>ran</A> in <A>digraph</A>, in that order.
-    The labels of other vertices are retained. <P/>
+    The labels of the other vertices are preserved.
+    <P/>
 
     If edge labels have been assigned to <A>digraph</A>, then, whenever
     multiple edges are merged, the label of the resulting single edge is
-    the list of the labels of the merged edges. Otherwise, edge labels
-    are preserved. <P/>
-
+    the list of the labels of the merged edges. The labels of edges that
+    are not merged are retained.
     <Example><![CDATA[
 gap> D := DigraphByEdges([[1, 2], [2, 1]]);
 <immutable digraph with 2 vertices, 2 edges>
