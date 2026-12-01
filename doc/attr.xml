@@ -1471,7 +1471,7 @@ gap> ArticulationPoints(ChainDigraph(2));
     circuit. <P/>
 
     For a digraph without multiple edges, a simple circuit is uniquely
-    determined by its subsequence of vertices. However this is not the case for
+    determined by its subsequence of vertices. However, this is not the case for
     a multidigraph.  The attribute <C>DigraphAllSimpleCircuits</C> ignores
     multiple edges, and identifies a simple circuit using only its subsequence
     of vertices. For example, although the simple circuits <M>(v, e, v)</M> and
@@ -1564,7 +1564,7 @@ gap> DigraphLongestSimpleCircuit(D);
     circuit. A simple circuit is undirected if the orientation of the edges
     in the circuit does not matter.<P/>
 
-    The attribute <C>DigraphAllUndirectedSimpleCircuitss</C> ignores
+    The attribute <C>DigraphAllUndirectedSimpleCircuits</C> ignores
     multiple edges, and identifies a undirected simple circuit using only its subsequence
     of vertices.
     See Section <Ref Subsect="DigraphAllSimpleCircuits" Style="Number" /> for more details
@@ -1601,14 +1601,14 @@ gap> DigraphAllUndirectedSimpleCircuits(D);
     returns a list of the <E>chordless cycles</E> in <A>digraph</A>. 
     The method <C>DigraphAllChordlessCyclesOfMaximalLength</C> returns
     a list of all <E>chordless cycles</E> in <A>digraph</A> of length at
-    most <A>maxLength</A><P/>
+    most <A>maxLength</A>.<P/>
 
-    A chordless cycle <M>C</M> is a undirected simple circuit (see Section <Ref Subsect="Definitions" Style="Number" /> ) 
+    A chordless cycle <M>C</M> is an undirected simple circuit (see Section <Ref Subsect="Definitions" Style="Number" />) 
     where each pair of vertices in <M>C</M> are not connected by an edge not in <M>C</M>. 
     Here, cycles of length two are ignored.<P/>
 
     For a digraph without multiple edges, a simple circuit is uniquely
-    determined by its subsequence of vertices. However this is not the case for
+    determined by its subsequence of vertices. However, this is not the case for
     a multidigraph.  The attribute <C>DigraphAllChordlessCycles</C> ignores
     multiple edges, and identifies a simple circuit using only its subsequence
     of vertices. See Section <Ref Subsect="DigraphAllSimpleCircuits" Style="Number" /> for more details.<P/>
@@ -1852,7 +1852,7 @@ gap> DigraphLoops(D);
       Oper="DigraphEpimorphism"/> from a digraph onto a complete digraph. <P/>
 
     If <A>digraph</A> is a digraph without loops (see <Ref
-      Prop="DigraphHasLoops"/>, then <C>ChromaticNumber</C> returns the least
+      Prop="DigraphHasLoops"/>), then <C>ChromaticNumber</C> returns the least
     non-negative integer <C>n</C> such that there is a proper colouring of
     <A>digraph</A> with <C>n</C> colours.  In other words, for a digraph with at
     least one vertex, <C>ChromaticNumber</C> returns the least number <C>n</C>
