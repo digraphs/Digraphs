@@ -10,7 +10,7 @@
 
 #@local C, D
 #@local adj, comps, d, distances, edges, f, func, gr, gr1, gr2, i, id, out, p
-#@local parents, r, str, topo
+#@local parents, r, str, topo, K
 gap> START_TEST("Digraphs package: testinstall.tst");
 gap> LoadPackage("digraphs", false);;
 
@@ -577,6 +577,18 @@ Error, the argument <digraph> must be a symmetric digraph,
 gap> D := Digraph([[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]);;
 gap> DigraphEdgeConnectivity(D);
 4
+
+# https://github.com/digraphs/Digraphs/issues/974
+# Empty lists not handles correctly in boyers_planarity_check kernel extension
+# function.
+gap> D := Digraph([[7], [4, 6, 5], [8], [2, 7, 8], [2, 7, 8], [2, 7, 8],
+> [1, 4, 5, 6], [3, 4, 5, 6]]);;
+gap> K := KuratowskiPlanarSubdigraph(D);;  # list of lists of vertices
+gap> Digraph(K);
+<immutable digraph with 8 vertices, 18 edges>
+gap> D := DigraphDisjointUnion(CompleteDigraph(5), NullDigraph(2));;
+gap> IsDigraph(Digraph(KuratowskiPlanarSubdigraph(D)));
+true
 
 #
 gap> DIGRAPHS_StopTest();
