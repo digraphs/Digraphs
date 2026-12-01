@@ -38,10 +38,10 @@
 #include "c/graphLib/homeomorphSearch/graphK33Search.h"
 #include "c/graphLib/homeomorphSearch/graphK4Search.h"
 #else
-#include "planarity/graphLib.h"
 #include "planarity/c/graphLib/homeomorphSearch/graphK23Search.h"
 #include "planarity/c/graphLib/homeomorphSearch/graphK33Search.h"
 #include "planarity/c/graphLib/homeomorphSearch/graphK4Search.h"
+#include "planarity/graphLib.h"
 #endif
 #if defined(__clang__)
 #pragma clang diagnostic pop
@@ -104,10 +104,10 @@ Obj FuncSUBGRAPH_HOMEOMORPHIC_TO_K4(Obj self, Obj digraph) {
 Obj trivial_planarity_output(Int V, bool krtwsk) {
   Obj res;
   if (krtwsk) {
-    Obj subgraph = NEW_PLIST_IMM(T_PLIST, V);
+    Obj subgraph = NEW_PLIST_IMM(V == 0 ? T_PLIST_EMPTY : T_PLIST, V);
     SET_LEN_PLIST(subgraph, V);
     for (int i = 1; i <= V; ++i) {
-      Obj list = NEW_PLIST_IMM(T_PLIST, 0);
+      Obj list = NEW_PLIST_IMM(T_PLIST_EMPTY, 0);
       SET_LEN_PLIST(list, 0);
       SET_ELM_PLIST(subgraph, i, list);
       CHANGED_BAG(subgraph);
@@ -243,20 +243,21 @@ Obj boyers_planarity_check(Obj digraph, int flags, bool krtwsk) {
     SET_LEN_PLIST(subgraph, theGraph->N);
     for (int i = 1; i <= theGraph->N; ++i) {
       int nr   = 0;
-      Obj list = NEW_PLIST(T_PLIST, 0);
-      int j    = theGraph->V[i].link[1];
+      Obj list = NEW_PLIST(T_PLIST_EMPTY, 0);
+      SET_LEN_PLIST(list, 0);
+      int j = theGraph->V[i].link[1];
       while (j) {
         if (CALL_3ARGS(IsDigraphEdge,
                        digraph,
                        INTOBJ_INT((Int) i),
                        INTOBJ_INT((Int) theGraph->E[j].neighbor))
             == True) {
+          if (TNUM_OBJ(list) == T_PLIST_EMPTY) {
+            RetypeBag(list, T_PLIST_CYC);
+          }
           AssPlist(list, ++nr, INTOBJ_INT(theGraph->E[j].neighbor));
         }
         j = theGraph->E[j].link[1];
-      }
-      if (nr == 0) {
-        SET_LEN_PLIST(list, 0);
       }
       MakeImmutable(list);
       SET_ELM_PLIST(subgraph, i, list);
