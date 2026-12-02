@@ -1693,19 +1693,17 @@ gap> ChromaticNumber(D);
   <Returns>A digraph.</Returns>
   <Description>
     If <A>m</A> is a positive integer, then this operation returns the
-    <E>Knuth digraph</E> with <C><A>m</A> ^ 3</C> vertices and
-    <C>3 * <A>m</A> ^ 3</C> edges, as in Knuth's paper
+    <E>Knuth digraph</E> with <M><A>m</A> ^ 3</M> vertices and
+    <M>3 \cdot <A>m</A> ^ 3</M> edges, as in Knuth's paper
     <URL Text="Claude's Cycles">https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf</URL>.
     <P/>
 
-    The vertices correspond to the triples <C>(x, y, z)</C> with
-    <C>0 &lt;= x, y, z &lt; <A>m</A></C>, where <C>(x, y, z)</C> is the
-    vertex <C>x + 1 + <A>m</A> * y + <A>m</A> ^ 2 * z</C>. From each vertex
-    there are three edges, to the vertices obtained by adding <C>1</C>
-    (modulo <A>m</A>) to exactly one of <C>x</C>, <C>y</C>, or <C>z</C>.
-    <P/>
-
-    If <A>m</A> is <C>1</C>, then the result has a single vertex with three
+    The vertices correspond to triples <M>(x, y, z)</M> with
+    <M>0 &lt;= x, y, z &lt; <A>m</A></M>, where <M>(x, y, z)</M> corresponds to the
+    vertex <M>x + 1 + <A>m</A> \cdot y + <A>m</A> ^ 2 \cdot z</M> in the returned digraph.
+    Each vertex has three outgoing edges, one to the vertices obtained by adding 1
+    (modulo <A>m</A>) to exactly one of <M>x</M>, <M>y</M>, or <M>z</M>.
+    If <A>m</A> equals 1, then the result has a single vertex with three
     loops, and so is a multidigraph. <P/>
 
     See also <Ref Oper="KnuthDigraphCycle"/>. <P/>
