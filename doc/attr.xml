@@ -1910,16 +1910,17 @@ gap> ChromaticNumber(CompleteDigraph(10) : byskov);
     <P/>
 
     The chromatic polynomial of an undirected graph is a polynomial
-    whose value at each non-negative integer <C>k</C> is the number of
-    <E>proper k-colourings</E> of the graph. A <E>proper k-colouring</E> of a
-    graph is a labelling of its vertices using a set of <C>k</C> colours, such
-    that adjacent vertices have different labels.
+    whose value at each non-negative integer <M>k</M> is the number of
+    <E>proper <M>k</M>-colourings</E> of the graph. A
+    <E>proper <M>k</M>-colouring</E> of a graph is a labelling of its
+    vertices using a set of <M>k</M> colours, such that adjacent vertices
+    have different labels.
     <P/>
 
     The polynomial is returned as a univariate polynomial over the integers
-    in the indeterminate x_1, representing <C>k</C>. The chromatic number (see
-    <Ref Attr="ChromaticNumber"/>) is the least non-negative integer that is
-    not a root of the chromatic polynomial.
+    in the indeterminate <C>x_1</C>, representing <M>k</M>. The chromatic
+    number (see <Ref Attr="ChromaticNumber"/>) is the least non-negative
+    integer that is not a root of the chromatic polynomial.
     <P/>
 
     For families of graphs where closed-form expressions are known, these

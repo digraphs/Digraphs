@@ -886,6 +886,7 @@ function(D)
 
     C_del := DigraphImmutableCopy(C_m);
 
+    # TODO: replace this with DigraphContractEdge once fixed.
     for w in OutNeighbours(C_del)[v] do
       if w <> u and not IsDigraphEdge(C_m, u, w) then
         DigraphAddEdge(C_m, u, w);
