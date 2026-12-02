@@ -38,9 +38,8 @@
 
     Testing whether one digraph is a minor of another is NP-complete in
     general, and the running time and memory used by this operation grow
-    exponentially with the number of vertices of <A>super</A>. It is
-    intended for digraphs <A>super</A> with at most a dozen or so vertices.
-    <P/>
+    exponentially with the number of vertices of <A>super</A>. It is most
+    practical for digraphs with a small number of vertices.
 
     <Example><![CDATA[
 gap> IsDigraphMinor(CycleDigraph(5), CycleDigraph(3));

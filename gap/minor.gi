@@ -9,7 +9,7 @@
 ##
 
 BindGlobal("DIGRAPHS_IsTopologicalMinor", function(super, sub)
-  local outG, outH, n, k, outS, inDegS, outDegH, inDegH, inH, adj,
+  local outG, outH, n, k, outS, inDegS, outDegH, inDegH, DomSeq, inH, adj,
         placed, order, pos, todo, best, bestScore, score, a, b, p, v, w,
         reach, r, x, y, stack, used, f, Place, Route, Walk;
 
@@ -17,7 +17,10 @@ BindGlobal("DIGRAPHS_IsTopologicalMinor", function(super, sub)
     ErrorNoReturn("IsDigraphTopologicalMinor: <sub> must not have ",
                   "multiple edges");
   fi;
-
+  
+  if DigraphNrVertices(sub) > DigraphNrVertices(super) then
+    return false;   # a top. minor of a graph G can't have more vertices than G
+  fi;
   if IsAcyclicDigraph(super) and not IsAcyclicDigraph(sub) then
     return false;   # a cycle (or loop) in sub would give a cycle in super
   fi;
@@ -52,6 +55,19 @@ BindGlobal("DIGRAPHS_IsTopologicalMinor", function(super, sub)
   od;
   outDegH := List(outH, Length);
   inDegH := List(inH, Length);
+
+  DomSeq := function(x, y)
+      local sx, sy;
+      sx := Reversed(SortedList(x));
+      sy := Reversed(SortedList(y));
+      return ForAll([1 .. Length(sx)], i -> sx[i] <= sy[i]);
+    end;
+    if not DomSeq(outDegH, List(outS, Length)) then return false; fi;
+    if not DomSeq(inDegH, inDegS) then return false; fi;
+    if not DomSeq(List([1 .. k], i -> outDegH[i] + inDegH[i]),
+                  List([1 .. n], i -> Length(outS[i]) + inDegS[i])) then
+      return false;
+  fi;
 
   # order the vertices of sub: most connections to placed vertices first
   adj := List([1 .. k], v -> Union(outH[v], inH[v]));
@@ -156,8 +172,9 @@ InstallMethod(IsDigraphTopologicalMinor,
 
 BindGlobal("DIGRAPHS_IsMinor", function(super, sub)
   local outG, outH, inH, n, k, mH, outDegH, inDegH, adj, placed, order, pos,
-        outTo, inFrom, p, v, w, a, b, best, bestScore, score, seen, P0,
-        Quotient, Embeds, Search, outS;
+        outTo, inFrom, p, v, w, a, b, s, z, stack, best, bestScore, score,
+        seen, P0, outS, hcomp, nh, hnv, hne, Quotient, Embeds, CompOK, Dom,
+        Search;
 
   outH := OutNeighbours(sub);
   k := Length(outH);
@@ -207,9 +224,35 @@ BindGlobal("DIGRAPHS_IsMinor", function(super, sub)
   outTo := List([1 .. k], p -> Filtered(outH[order[p]], w -> pos[w] < p));
   inFrom := List([1 .. k], p -> Filtered(inH[order[p]], w -> pos[w] < p));
 
+  # weak components of sub: number of vertices and edges of each
+  hcomp := ListWithIdenticalEntries(k, 0);
+  nh := 0;
+  for s in [1 .. k] do
+    if hcomp[s] = 0 then
+      nh := nh + 1;
+      hcomp[s] := nh;
+      stack := [s];
+      while Length(stack) > 0 do
+        z := Remove(stack);
+        for w in adj[z] do
+          if hcomp[w] = 0 then
+            hcomp[w] := nh;
+            Add(stack, w);
+          fi;
+        od;
+      od;
+    fi;
+  od;
+  hnv := ListWithIdenticalEntries(nh, 0);
+  hne := ListWithIdenticalEntries(nh, 0);
+  for s in [1 .. k] do
+    hnv[hcomp[s]] := hnv[hcomp[s]] + 1;
+    hne[hcomp[s]] := hne[hcomp[s]] + outDegH[s];
+  od;
+
   # quotient of super by a partition P of its vertices into parts
   Quotient := function(P)
-    local owner, i, x, outQ, inDegQ, j;
+    local owner, i, x, outQ, inDegQ, inQ, j;
     owner := [];
     for i in [1 .. Length(P)] do
       for x in P[i] do owner[x] := i; od;
@@ -218,10 +261,14 @@ BindGlobal("DIGRAPHS_IsMinor", function(super, sub)
               Difference(Set(List(Concatenation(List(P[i], x -> outG[x])),
                                   y -> owner[y])), [i]));
     inDegQ := ListWithIdenticalEntries(Length(P), 0);
+    inQ := List([1 .. Length(P)], i -> []);
     for i in [1 .. Length(P)] do
-      for j in outQ[i] do inDegQ[j] := inDegQ[j] + 1; od;
+      for j in outQ[i] do
+        inDegQ[j] := inDegQ[j] + 1;
+        Add(inQ[j], i);
+      od;
+    return [outQ, inDegQ, Sum(outQ, Length), inQ];
     od;
-    return [outQ, inDegQ, Sum(outQ, Length)];
   end;
 
   # is there an injective edge-preserving map from sub into the quotient?
@@ -259,11 +306,62 @@ BindGlobal("DIGRAPHS_IsMinor", function(super, sub)
     return Rec(1);
   end;
 
+  # Contraction only merges adjacent parts, so the weak components of the
+  # quotient never merge. Each weak component of sub must therefore fit
+  # (enough vertices and enough edges) inside some component of the quotient.
+  CompOK := function(outQ, inQ)
+    local q, comp, nc, s, z, w, stack, nv, ne, j;
+    q := Length(outQ);
+    comp := ListWithIdenticalEntries(q, 0);
+    nc := 0;
+    for s in [1 .. q] do
+      if comp[s] = 0 then
+        nc := nc + 1;
+        comp[s] := nc;
+        stack := [s];
+        while Length(stack) > 0 do
+          z := Remove(stack);
+          for w in outQ[z] do
+            if comp[w] = 0 then comp[w] := nc; Add(stack, w); fi;
+          od;
+          for w in inQ[z] do
+            if comp[w] = 0 then comp[w] := nc; Add(stack, w); fi;
+          od;
+        od;
+      fi;
+    od;
+    nv := ListWithIdenticalEntries(nc, 0);
+    ne := ListWithIdenticalEntries(nc, 0);
+    for s in [1 .. q] do
+      nv[comp[s]] := nv[comp[s]] + 1;
+      ne[comp[s]] := ne[comp[s]] + Length(outQ[s]);
+    od;
+    for j in [1 .. nh] do
+      if not ForAny([1 .. nc], c -> nv[c] >= hnv[j] and ne[c] >= hne[j]) then
+        return false;
+      fi;
+    od;
+    return true;
+  end;
+
+  Dom := function(outQ, inQ, a, b)
+    local w;
+    for w in outQ[a] do
+      if w <> b and not w in outQ[b] then return false; fi;
+    od;
+    for w in inQ[a] do
+      if w <> b and not w in inQ[b] then return false; fi;
+    od;
+    return true;
+  end;
+
   Search := function(P)
-    local qt, outQ, q, pairs, pr, P2, i, x, key;
+    local qt, outQ, inQ, q, pairs, pr, P2, i, x, key, h;
     qt := Quotient(P);
     outQ := qt[1];
+    inQ := qt[4];
     if qt[3] < mH then return false; fi;        # contraction never adds edges
+    if not CompOK(outQ, inQ) then return false; fi;
     if Embeds(outQ, qt[2]) then return true; fi;
     q := Length(P);
     if q <= k then return false; fi;
@@ -271,22 +369,36 @@ BindGlobal("DIGRAPHS_IsMinor", function(super, sub)
     pairs := Set(Concatenation(List([1 .. q], i ->
                List(outQ[i], j -> [Minimum(i, j), Maximum(i, j)]))));
     for pr in pairs do
+      if Dom(outQ, inQ, pr[1], pr[2]) or Dom(outQ, inQ, pr[2], pr[1]) then
+        continue;
+      fi;
       P2 := Concatenation(P{Difference([1 .. q], pr)},
                           [Union(P[pr[1]], P[pr[2]])]);
       Sort(P2);
-      # key for this partition (valid for n <= 191)
-      key := ListWithIdenticalEntries(n, ' ');
+      # key for this partition: the index of the part containing each vertex
+      key := ListWithIdenticalEntries(n, 0);
       for i in [1 .. Length(P2)] do
-        for x in P2[i] do key[x] := CHAR_INT(i + 64); od;
+        for x in P2[i] do key[x] := i; od;
       od;
-      if IsBound(seen.(key)) then continue; fi;
-      seen.(key) := true;
+      # hash the key to a bucket; the full key is compared inside the bucket
+      h := 1;
+      for i in [1 .. n] do
+        h := (h * 31 + key[i]) mod 1000003;
+      od;
+      h := h + 1;
+      if not IsBound(seen[h]) then
+        seen[h] := [key];
+      elif key in seen[h] then
+        continue;
+      else
+        Add(seen[h], key);
+      fi;
       if Search(P2) then return true; fi;
     od;
     return false;
   end;
 
-  seen := rec();
+  seen := [];
   P0 := List([1 .. n], i -> [i]);
   return Search(P0);
 end);
@@ -294,4 +406,3 @@ end);
 InstallMethod(IsDigraphMinor,
 "for a digraph and a digraph without loops or multiple edges",
 [IsDigraph, IsDigraph], DIGRAPHS_IsMinor);
-
