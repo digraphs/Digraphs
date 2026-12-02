@@ -10,6 +10,7 @@ on:
     paths:
       - src/*.[hc]
       - .VERSION
+      - .github/workflows/valgrind.yml
 
 env:
   VALGRIND: valgrind --trace-children=yes --leak-check=full --error-exitcode=1
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   test-valgrind:
     name: Ubuntu / GAP stable-4.15 / valgrind
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - name: "Output g++ version . . ."
@@ -46,6 +47,8 @@ jobs:
       - name: "Build additional necessary GAP packages . . ."
         run: |
           cd ${GAPROOT}/pkg
+          # Valgrind cannot execute AVX-512 instructions emitted by nauty's -march=native.
+          sed -i 's|\./configure &&|./configure --enable-generic \&\&|' NautyTracesInterface/prerequisites.sh
           ../bin/BuildPackages.sh --strict io orb datastructures grape NautyTracesInterface
       - name: "Build Digraphs . . ."
         uses: gap-actions/build-pkg@v3
