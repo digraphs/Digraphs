@@ -1973,3 +1973,85 @@ InstallMethod(BurntPancakeGraph, "for a function and pos int",
 
 InstallMethod(BurntPancakeGraph, "for a pos int",
 [IsPosInt], n -> BurntPancakeGraphCons(IsImmutableDigraph, n));
+
+InstallMethod(KnuthDigraphCycle, "for a positive integer and an integer",
+[IsPosInt, IsInt],
+function(modulus, cycle_index)
+  local cycle, x, y, z, layer, perm, step;
+  if modulus < 3 or modulus mod 2 = 0 then
+    ErrorNoReturn("the 1st argument <modulus> must be an odd integer ",
+                  "greater than 1,");
+  elif not cycle_index in [0 .. 2] then
+    ErrorNoReturn("the 2nd argument <cycle_index> must be 0, 1, or 2,");
+  fi;
+  cycle := [];
+  x := 0;
+  y := 0;
+  z := 0;
+  for step in [1 .. modulus ^ 3] do
+    Add(cycle, x + 1 + modulus * y + modulus ^ 2 * z);
+    layer := (x + y + z) mod modulus;
+    if layer = 0 then
+      if y = modulus - 1 then
+        perm := [0, 1, 2];
+      else
+        perm := [2, 1, 0];
+      fi;
+    elif layer = modulus - 1 then
+      if x = 0 then
+        perm := [2, 1, 0];
+      else
+        perm := [1, 2, 0];
+      fi;
+    else
+      if x = modulus - 1 then
+        perm := [2, 0, 1];
+      else
+        perm := [1, 0, 2];
+      fi;
+    fi;
+    if perm[cycle_index + 1] = 0 then
+      x := (x + 1) mod modulus;
+    elif perm[cycle_index + 1] = 1 then
+      y := (y + 1) mod modulus;
+    else
+      z := (z + 1) mod modulus;
+    fi;
+  od;
+  return cycle;
+end);
+
+InstallMethod(KnuthDigraphCons, "for IsMutableDigraph and a positive integer",
+[IsMutableDigraph, IsPosInt],
+function(_, m)
+  local out, x, y, z, v;
+  out := EmptyPlist(m ^ 3);
+  for z in [0 .. m - 1] do
+    for y in [0 .. m - 1] do
+      for x in [0 .. m - 1] do
+        v := x + 1 + m * y + m ^ 2 * z;
+        out[v] := [((x + 1) mod m) + 1 + m * y + m ^ 2 * z,
+                   x + 1 + m * ((y + 1) mod m) + m ^ 2 * z,
+                   x + 1 + m * y + m ^ 2 * ((z + 1) mod m)];
+      od;
+    od;
+  od;
+  return ConvertToMutableDigraphNC(out);
+end);
+
+InstallMethod(KnuthDigraphCons,
+"for IsImmutableDigraph and a positive integer",
+[IsImmutableDigraph, IsPosInt],
+function(_, m)
+  local D;
+  D := MakeImmutable(KnuthDigraphCons(IsMutableDigraph, m));
+  SetIsMultiDigraph(D, m = 1);
+  SetDigraphNrEdges(D, 3 * m ^ 3);
+  return D;
+end);
+
+InstallMethod(KnuthDigraph, "for a function and a positive integer",
+[IsFunction, IsPosInt], KnuthDigraphCons);
+
+InstallMethod(KnuthDigraph, "for a positive integer", [IsPosInt],
+m -> KnuthDigraphCons(IsImmutableDigraph, m));
