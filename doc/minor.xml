@@ -1,0 +1,111 @@
+#############################################################################
+##
+#W  digraph.xml
+#Y  Copyright (C) 2026                               Heloise Conolly
+##
+##  Licensing information can be found in the README file of this package.
+##
+#############################################################################
+##
+
+<#GAPDoc Label="IsDigraphMinor">
+<ManSection>
+  <Prop Name="IsDigraphMinor" Arg="super, sub"/>
+  <Returns><K>true</K> or <K>false</K>.</Returns>
+  <Description>
+    This operation returns <K>true</K> if the digraph <A>sub</A> is a 
+    minor of <A>super</A> and <K>false</K> if it is not. <P/>
+
+    A digraph <A>sub</A> is a <E>minor</E> of <A>super</A> if it can be
+    obtained from a subdigraph of <A>super</A> by contracting edges.
+    Contracting an edge between two distinct vertices identifies those two
+    vertices, and any loops and multiple edges that this creates are
+    removed. Any edge may be contracted, whatever its direction.
+    Equivalently, <A>sub</A> is a minor of <A>super</A> if there are
+    pairwise disjoint non-empty sets of vertices of <A>super</A>, one for
+    each vertex of <A>sub</A>, such that each set induces a weakly
+    connected subdigraph of <A>super</A>, and for every edge from a vertex
+    <C>a</C> to a vertex <C>b</C> of <A>sub</A> there is an edge of
+    <A>super</A> from a vertex in the set for <C>a</C> to a vertex in the
+    set for <C>b</C>.
+    <P/>
+
+    The digraph <A>sub</A> must not have loops or multiple edges (an error
+    is raised otherwise). Loops and multiple edges of <A>super</A> are
+    ignored. Every topological minor of <A>super</A> is a minor (see
+    <Ref Oper="IsDigraphTopologicalMinor"/>), but not conversely.
+    <P/>
+
+    Testing whether one digraph is a minor of another is NP-complete in
+    general, and the running time and memory used by this operation grow
+    exponentially with the number of vertices of <A>super</A>. It is most
+    practical for digraphs with a small number of vertices.
+
+    <Example><![CDATA[
+gap> IsDigraphMinor(CycleDigraph(5), CycleDigraph(3));
+true
+gap> IsDigraphMinor(CycleDigraph(3), CycleDigraph(5));
+false
+gap> IsDigraphMinor(ChainDigraph(4), CycleDigraph(2));
+false
+gap> G := Digraph([[2, 3], [4, 5], [], [], []]);;
+gap> star := Digraph([[2, 3, 4], [], [], []]);;
+gap> IsDigraphMinor(G, star);
+true
+gap> IsDigraphTopologicalMinor(G, star);
+false]]></Example>
+  </Description>
+</ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="IsDigraphTopologicalMinor">
+<ManSection>
+  <Oper Name="IsDigraphTopologicalMinor" Arg="super, sub"/>
+  <Returns><K>true</K> or <K>false</K>.</Returns>
+  <Description>
+    If <A>super</A> and <A>sub</A> are digraphs, then this operation returns
+    <K>true</K> if <A>sub</A> is a topological minor of <A>super</A>, and
+    <K>false</K> if it is not.
+    <P/>
+
+    A digraph <A>sub</A> is a <E>topological minor</E> of <A>super</A> if
+    <A>super</A> has a subdigraph that is a subdivision of <A>sub</A>.
+    Equivalently, there is an injective map <C>f</C> from the vertices of
+    <A>sub</A> to the vertices of <A>super</A>, and for every edge from
+    <C>a</C> to <C>b</C> in <A>sub</A> a directed path in <A>super</A> from
+    <C>f(a)</C> to <C>f(b)</C>, such that no vertex other than the two ends
+    of a path lies on any other path or is the image under <C>f</C> of a
+    vertex of <A>sub</A>. A loop of <A>sub</A> at a vertex <C>a</C> is
+    realised by a directed cycle through <C>f(a)</C>, which may be a loop of
+    <A>super</A>.
+    <P/>
+
+    The digraph <A>sub</A> must not have multiple edges (an error is raised
+    otherwise). Multiple edges of <A>super</A> are ignored.
+    Every topological minor of <A>super</A> is a minor (see
+    <Ref Oper="IsDigraphMinor"/>), but not conversely.
+    <P/>
+
+    Similarly to a minor, (see <Ref Oper="IsDigraphMinor"/>), testing for a 
+    topological minor is NP-complete in general: if <A>sub</A> is a directed 
+    cycle with as many vertices as <A>super</A>, then <A>sub</A> is a 
+    topological minor of <A>super</A> if and only if<A>super</A> has a directed
+    Hamiltonian cycle. The running time of this operation is exponential in the 
+    number of vertices of <A>super</A> in the worst case, but it is practical 
+    when <A>sub</A> is small.
+
+    <Example><![CDATA[
+gap> D := CycleDigraph(5);;
+gap> IsDigraphTopologicalMinor(D, CycleDigraph(3));
+true
+gap> IsDigraphTopologicalMinor(CycleDigraph(3), D);
+false
+gap> IsDigraphTopologicalMinor(D, CompleteDigraph(3));
+false
+gap> G := Digraph([[2, 3], [4, 5], [], [], []]);;
+gap> star := Digraph([[2, 3, 4], [], [], []]);;
+gap> IsDigraphTopologicalMinor(G, star);
+false]]></Example>
+  </Description>
+</ManSection>
+<#/GAPDoc>

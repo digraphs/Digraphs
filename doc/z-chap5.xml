@@ -88,5 +88,10 @@
     <#Include Label="IsCograph">
   </Section>
 
-  
+ <Section><Heading>Minors</Heading>
+    <#Include Label="IsDigraphMinor">
+    <#Include Label="IsDigraphTopologicalMinor">
+  </Section>
+
+
 </Chapter>
