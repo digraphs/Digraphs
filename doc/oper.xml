@@ -2173,26 +2173,39 @@ true
         Label="for a digraph and two positive integers"/>
   <Returns>A digraph.</Returns>
   <Description>
-    If <A>edge</A> is a pair of vertices of <A>digraph</A>, or <A>src</A> and
-    <A>ran</A> are vertices of <A>digraph</A>, where <A>ran</A> &lt;&gt; <A>src</A>, 
-    then then this operation merges the two vertices of the edge given into one. 
-    Edges incident to <A>src</A> and <A>ran</A> will now be incident to <C>v</C>, 
-    the new vertex, with their direction preserved. <P/>
-    
-    A new digraph constructed from <A>digraph</A> is returned,
-    unless <A>digraph</A> belongs to <Ref Filt="IsMutableDigraph"/>;
-    in this case changes are made directly to <A>digraph</A>, which is then returned. 
-    The <A>digraph</A> must not belong to <Ref Filt="IsMultiDigraph"/>. <P/>
+    If <A>edge</A> is a pair of vertices of <A>digraph</A>, or <A>src</A>
+    and <A>ran</A> are vertices of <A>digraph</A>, where
+    <C>[<A>src</A>, <A>ran</A>]</C> is an edge of <A>digraph</A> and
+    <A>ran</A> &lt;&gt; <A>src</A>, then this operation returns the digraph
+    created by contracting the edge specified by <A>edge</A> or
+    <C>[<A>src</A>, <A>ran</A>]</C>, introducing a single new vertex <C>v</C>.
+    <P/>
 
-    The labels of any remaining edges will be preserved. <P/>
+    Edges incident to <A>src</A> or <A>ran</A> become incident to <C>v</C>,
+    with their direction preserved. If <A>src</A> and <A>ran</A> have a
+    common in- or out-neighbour, the corresponding edges are merged into a
+    single in- or out-edge, respectively. Thus, the operation does not
+    introduce multiple edges. Any existing loops at <A>src</A> or <A>ran</A>
+    become a single loop <C>[v, v]</C>. The edge
+    <C>[<A>src</A>, <A>ran</A>]</C> and, if it exists, the edge
+    <C>[<A>ran</A>, <A>src</A>]</C> are removed.
+    <P/>
 
-    Assigned vertex labels for <A>src</A> and <A>ran</A> are
-    combined into a list, and assigned to the new vertex <C>v</C>. <P/>
+    If <A>digraph</A> belongs to <Ref Filt="IsMutableDigraph"/>, it is
+    modified in place and returned; otherwise, the operation returns a
+    newly constructed digraph. The input <A>digraph</A> must not belong to
+    <Ref Prop="IsMultiDigraph"/>.
+    <P/>
 
-    If an edge <A>[src, src]</A> or <A>[ran, ran]</A> exists,
-    a singular edge <C>[v, v]</C> is created. If edge <A>[ran, src]</A>
-    exists, this is also removed. <P/>
+    The label of the new vertex <C>v</C> is the list consisting of the labels
+    assigned to <A>src</A> and <A>ran</A> in <A>digraph</A>, in that order.
+    The labels of the other vertices are preserved.
+    <P/>
 
+    If edge labels have been assigned to <A>digraph</A>, then, whenever
+    multiple edges are merged, the label of the resulting single edge is
+    the list of the labels of the merged edges. The labels of edges that
+    are not merged are retained.
     <Example><![CDATA[
 gap> D := DigraphByEdges([[1, 2], [2, 1]]);
 <immutable digraph with 2 vertices, 2 edges>
