@@ -139,28 +139,37 @@ static Obj FuncDIGRAPH_NREDGES(Obj self, Obj D) {
   return INTOBJ_INT(DigraphNrEdges(D));
 }
 
-Int DigraphNrAdjacencies(Obj D) {
+static Int count_adjacencies(Obj D, UInt attr, bool loops) {
   Int nr = 0;
-  if (IsbPRec(D, RNamName("DigraphNrAdjacencies"))) {
-    return INT_INTOBJ(ElmPRec(D, RNamName("DigraphNrAdjacencies")));
-  } else {
-    Obj const out = FuncOutNeighbours(0L, D);
-    for (Int v = 1; v <= LEN_LIST(out); ++v) {
-      Obj const out_v = ELM_LIST(out, v);
-      for (Int w = 1; w <= LEN_LIST(out_v); ++w) {
-        Int u = INT_INTOBJ(ELM_LIST(out_v, w));
-        if (v <= u
-            || CALL_3ARGS(IsDigraphEdge, D, INTOBJ_INT(u), INTOBJ_INT(v))
-                   == False) {
-          ++nr;
-        }
+  if (IsbPRec(D, attr)) {
+    return INT_INTOBJ(ElmPRec(D, attr));
+  }
+  Obj const out  = FuncOutNeighbours(0L, D);
+  Obj const seen = NEW_PLIST(T_PLIST, LEN_LIST(out));
+  SET_LEN_PLIST(seen, LEN_LIST(out));
+  for (Int v = 1; v <= LEN_LIST(out); ++v) {
+    Obj const out_v = ELM_LIST(out, v);
+    for (Int w = 1; w <= LEN_LIST(out_v); ++w) {
+      Int u = INT_INTOBJ(ELM_LIST(out_v, w));
+      if (ELM_PLIST(seen, u) == INTOBJ_INT(v)) {
+        continue;
+      }
+      SET_ELM_PLIST(seen, u, INTOBJ_INT(v));
+      if (v == u ? loops
+                 : v < u || CALL_3ARGS(IsDigraphEdge, D, INTOBJ_INT(u),
+                                       INTOBJ_INT(v)) == False) {
+        ++nr;
       }
     }
   }
   if (IsAttributeStoringRep(D)) {
-    AssPRec(D, RNamName("DigraphNrAdjacencies"), INTOBJ_INT(nr));
+    AssPRec(D, attr, INTOBJ_INT(nr));
   }
   return nr;
+}
+
+Int DigraphNrAdjacencies(Obj D) {
+  return count_adjacencies(D, RNamName("DigraphNrAdjacencies"), true);
 }
 
 static Obj FuncDIGRAPH_NRADJACENCIES(Obj self, Obj D) {
@@ -168,27 +177,8 @@ static Obj FuncDIGRAPH_NRADJACENCIES(Obj self, Obj D) {
 }
 
 Int DigraphNrAdjacenciesWithoutLoops(Obj D) {
-  Int nr = 0;
-  if (IsbPRec(D, RNamName("DigraphNrAdjacenciesWithoutLoops"))) {
-    return INT_INTOBJ(ElmPRec(D, RNamName("DigraphNrAdjacenciesWithoutLoops")));
-  } else {
-    Obj const out = FuncOutNeighbours(0L, D);
-    for (Int v = 1; v <= LEN_LIST(out); ++v) {
-      Obj const out_v = ELM_LIST(out, v);
-      for (Int w = 1; w <= LEN_LIST(out_v); ++w) {
-        Int u = INT_INTOBJ(ELM_LIST(out_v, w));
-        if (v < u
-            || CALL_3ARGS(IsDigraphEdge, D, INTOBJ_INT(u), INTOBJ_INT(v))
-                   == False) {
-          ++nr;
-        }
-      }
-    }
-  }
-  if (IsAttributeStoringRep(D)) {
-    AssPRec(D, RNamName("DigraphNrAdjacenciesWithoutLoops"), INTOBJ_INT(nr));
-  }
-  return nr;
+  return count_adjacencies(D, RNamName("DigraphNrAdjacenciesWithoutLoops"),
+                           false);
 }
 
 static Obj FuncDIGRAPH_NRADJACENCIESWITHOUTLOOPS(Obj self, Obj D) {
