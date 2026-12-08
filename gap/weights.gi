@@ -748,7 +748,10 @@ function(D, start, destination)
     for i in [1 .. Length(outNeighbours)] do
       v := outNeighbours[i];  # the out-neighbour
       w := weights[u][i];     # the weight to the out-neighbour
-      capacity[u][v] := capacity[u][v] + w;
+      # Returning excess to the source may only cancel an earlier push.
+      if v <> start and u <> destination then
+        capacity[u][v] := capacity[u][v] + w;
+      fi;
     od;
   od;
 

@@ -335,6 +335,11 @@ gap> d := EdgeWeightedDigraph([[]], [[]]);
 gap> DigraphMaximumFlow(d, 1, 1);
 [ [  ] ]
 
+# The sink is isolated even though the source lies on a directed cycle.
+gap> d := UnitEdgeWeightedDigraph(Digraph([[2, 3], [1, 3], [2], []]));;
+gap> Sum(DigraphMaximumFlow(d, 1, 4)[1]);
+0
+
 # Maximum flow: source = dest
 gap> d := EdgeWeightedDigraph([[2], []], [[5], []]);
 <immutable edge-weighted digraph with 2 vertices, 1 edge>
