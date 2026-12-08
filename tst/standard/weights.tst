@@ -456,6 +456,12 @@ gap> d := EdgeWeightedDigraph([[2], [3], [2]], [[5], [10], [7]]);
 gap> DigraphMinimumCut(d, 2, 3);
 [ [ 2 ], [ 1, 3 ] ]
 
+# A residual path can traverse a used edge backwards.
+gap> d := EdgeWeightedDigraph([[4, 5], [4], [6], [3], [3], []],
+>                            [[2, 1], [1], [2], [2], [1], []]);;
+gap> Set(DigraphMinimumCut(d, 1, 6)[1]);
+[ 1, 3, 4, 5 ]
+
 # Minimum cut: cycle
 gap> d := EdgeWeightedDigraph([[2], [3], [1]], [[5], [10], [7]]);
 <immutable edge-weighted digraph with 3 vertices, 3 edges>

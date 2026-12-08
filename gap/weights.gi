@@ -810,7 +810,18 @@ function(D, s, t)
 
   # Find the residual edge capacities under the maximum flow
   flow := DigraphMaximumFlow(D, s, t);
-  residuals := weights - flow;
+  residuals := List(vertices, u -> []);
+  for u in vertices do
+    for i in [1 .. Length(outs[u])] do
+      v := outs[u][i];
+      if weights[u][i] > flow[u][i] then
+        Add(residuals[u], v);
+      fi;
+      if flow[u][i] > 0 then
+        Add(residuals[v], u);
+      fi;
+    od;
+  od;
 
   # Carry out a BFS to find all the vertices in the residual
   # network which are reachable from s. This gives the minimum
@@ -822,12 +833,10 @@ function(D, s, t)
   while i <= Length(S) do
     u := S[i];
     i := i + 1;
-    for v in [1 .. Length(outs[u])] do
-      if residuals[u][v] > 0 then
-        if not seen[outs[u][v]] then
-          Add(S, outs[u][v]);
-          seen[outs[u][v]] := true;
-        fi;
+    for v in residuals[u] do
+      if not seen[v] then
+        Add(S, v);
+        seen[v] := true;
       fi;
     od;
   od;
