@@ -1,8 +1,44 @@
 # CHANGELOG – Digraphs package for GAP
-Copyright © 2014-25 by Jan De Beule, Julius Jonušas, James D. Mitchell,
+Copyright © 2014-26 by Jan De Beule, Julius Jonušas, James D. Mitchell,
 Wilf A. Wilson, Michael Young et al.
 
 Licensing information can be found in the `LICENSE` file.
+
+## Version 1.16.0 (released 11/12/2026)
+
+## What's Changed
+* Load GAPDoc for the tests by @fingolfin in https://github.com/digraphs/Digraphs/pull/944
+* Build the manual from the current checkout by @james-d-mitchell in https://github.com/digraphs/Digraphs/pull/945
+* Make the bundled bliss timer portable plain C by @fingolfin in https://github.com/digraphs/Digraphs/pull/946
+* Load NautyTracesInterface support as an extension by @fingolfin in https://github.com/digraphs/Digraphs/pull/950
+* Fix direction handling and incorrect `EulerianDigraph` requirement in `FacialWalks` by @MeikeWeiss in https://github.com/digraphs/Digraphs/pull/931
+* Implementing DigraphEdgeConnectivity by @RheyaM in https://github.com/digraphs/Digraphs/pull/884
+* Use temporary files in manual examples by @Joseph-Edwards in https://github.com/digraphs/Digraphs/pull/953
+* Add `IsParadoxicalTournament` and `IsKParadoxicalTournament` by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/947
+* Remove duplication of digraph encoding information in the docs by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/949
+* Add `DIGRAPHS_DeclareObsoleteSynonym` by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/955
+* `DigraphDegeneracy` improvements by @mtorpey in https://github.com/digraphs/Digraphs/pull/921
+* Add distance metrics `DigraphRadius`, `DigraphCentre`, and `DigraphPeriphery` by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/952
+* Add `IsDigraphRotationSystem` by @MeikeWeiss in https://github.com/digraphs/Digraphs/pull/954
+* Add `CONTRIBUTING.md` by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/962
+* Add miscellaneous missing docs by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/960
+* Add `DigraphHalfSquare[s]` by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/964
+* Add `DigraphMaximalQuotients` by @boriforizs in https://github.com/digraphs/Digraphs/pull/959
+* Add `DigraphByEdges` variant for list of arbitrary vertex labels and list of edges by @William-Kenyon in https://github.com/digraphs/Digraphs/pull/957
+* Remove dependency on digraphs-lib by @mtorpey in https://github.com/digraphs/Digraphs/pull/969
+* Quick doc fixes for rotation systems and dominating sets by @mtorpey in https://github.com/digraphs/Digraphs/pull/970
+* Fix "a immutable" by @james-d-mitchell in https://github.com/digraphs/Digraphs/pull/972
+* Fix some typos in the documentation by @boriforizs in https://github.com/digraphs/Digraphs/pull/977
+* CI: pin the Valgrind job to Ubuntu 24.04 by @james-d-mitchell in https://github.com/digraphs/Digraphs/pull/976
+
+## New Contributors
+* @William-Kenyon made their first contribution in
+https://github.com/digraphs/Digraphs/pull/947
+* @boriforizs made their first contribution in
+https://github.com/digraphs/Digraphs/pull/959
+
+**Full Changelog**:
+https://github.com/digraphs/Digraphs/compare/v1.15.0...v1.16.0
 
 ## Version 1.15.0 (released 06/07/2026)
 
