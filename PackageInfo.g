@@ -34,8 +34,8 @@ _STANDREWSCS := Concatenation(["Jack Cole Building, North Haugh, ",
 SetPackageInfo(rec(
 PackageName := "Digraphs",
 Subtitle := "Graphs, digraphs, and multidigraphs in GAP",
-Version := "1.15.0",
-Date := "06/07/2026",  # dd/mm/yyyy format
+Version := "1.16.0",
+Date := "11/12/2026",  # dd/mm/yyyy format
 License := "GPL-3.0-or-later",
 ArchiveFormats := ".tar.gz",
 
@@ -248,6 +248,14 @@ Persons := [
     GithubUsername := "isuruf"),
 
   rec(
+    LastName       := "Forizs",
+    FirstNames     := "Borbala",
+    IsAuthor       := true,
+    IsMaintainer   := false,
+    Email          := "bori.forizs@gmail.com",
+    GithubUsername := "boriforizs"),
+
+  rec(
     LastName       := "Gilligan",
     FirstNames     := "Ewan",
     IsAuthor       := true,
@@ -256,8 +264,8 @@ Persons := [
     GithubUsername := "EwanGilligan"),
 
   rec(
-    LastName       := "Frankie",
-    FirstNames     := "Gillis",
+    LastName       := "Gillis",
+    FirstNames     := "Frankie",
     IsAuthor       := true,
     IsMaintainer   := false,
     Email          := "fotg1@st-andrews.ac.uk",
@@ -323,6 +331,14 @@ Persons := [
     IsMaintainer   := false,
     Email          := "zlj1@st-andrews.ac.uk",
     GithubUsername := "zljlzljlz"),
+
+  rec(
+    LastName       := "Kenyon",
+    FirstNames     := "William",
+    IsAuthor       := true,
+    IsMaintainer   := false,
+    Email          := "wdk3@st-andrews.ac.uk",
+    GithubUsername := "William-Kenyon"),
 
   rec(
     LastName       := "Konovalov",
