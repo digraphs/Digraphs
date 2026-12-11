@@ -6,4 +6,4 @@ expired_emails = [
     "al319@st-andrews.ac.uk"
 ]
 author_files = ["PackageInfo.g"]
-ignore = ["convert-repo", "dependabot", "Luke"]
+ignore = ["convert-repo", "dependabot", "Luke", "Codex"]
