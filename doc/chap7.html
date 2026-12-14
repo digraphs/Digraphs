@@ -78,10 +78,11 @@
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X86D0A74B83D6B9A7">7.3-15 DigraphColouring</a></span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7AB7200D831013C1">7.3-16 DigraphGreedyColouring</a></span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7F9CB3B27B9590DB">7.3-17 DigraphWelshPowellOrder</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X807D49358529A37C">7.3-18 ChromaticNumber</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X863487EF7D64EF56">7.3-19 DigraphCore</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7EEA340C81FCA52D">7.3-20 LatticeDigraphEmbedding</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7E183D4979D324EF">7.3-21 IsLatticeHomomorphism</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X87414ACA85FF28E3">7.3-18 DigraphSmallestLastOrder</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X807D49358529A37C">7.3-19 ChromaticNumber</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X863487EF7D64EF56">7.3-20 DigraphCore</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7EEA340C81FCA52D">7.3-21 LatticeDigraphEmbedding</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap7.html#X7E183D4979D324EF">7.3-22 IsLatticeHomomorphism</a></span>
 </div></div>
 </div>
 
@@ -564,7 +565,7 @@ true</pre></div>
 
 <p>If <var class="Arg">digraph</var> is immutable and was created knowing a subgroup of its automorphism group, then this group is stored in the attribute <code class="code">DigraphGroup</code>. If <var class="Arg">digraph</var> is mutable, or was not created knowing a subgroup of its automorphism group, then <code class="code">DigraphGroup</code> returns the entire automorphism group of <var class="Arg">digraph</var>. Note that if <var class="Arg">digraph</var> is mutable, then the automorphism group is recomputed every time this function is called.</p>
 
-<p>Note that certain other constructor operations such as <code class="func">CayleyDigraph</code> (<a href="chap3.html#X7FCADADC7EC28478"><span class="RefLink">3.1-12</span></a>), <code class="func">BipartiteDoubleDigraph</code> (<a href="chap3.html#X7C6E6CB284982C7A"><span class="RefLink">3.3-44</span></a>), and <code class="func">DoubleDigraph</code> (<a href="chap3.html#X7FB8B48C87C0ED16"><span class="RefLink">3.3-43</span></a>), may not require a group as one of the arguments, but use the standard constructor method using a group, and hence set the <code class="code">DigraphGroup</code> attribute for the resulting digraph.</p>
+<p>Note that certain other constructor operations such as <code class="func">CayleyDigraph</code> (<a href="chap3.html#X7FCADADC7EC28478"><span class="RefLink">3.1-12</span></a>), <code class="func">BipartiteDoubleDigraph</code> (<a href="chap3.html#X7C6E6CB284982C7A"><span class="RefLink">3.3-46</span></a>), and <code class="func">DoubleDigraph</code> (<a href="chap3.html#X7FB8B48C87C0ED16"><span class="RefLink">3.3-45</span></a>), may not require a group as one of the arguments, but use the standard constructor method using a group, and hence set the <code class="code">DigraphGroup</code> attribute for the resulting digraph.</p>
 
 
 <div class="example"><pre>
@@ -1716,16 +1717,39 @@ Transformation( [ 1, 2, 1, 2, 1, 2, 1, 2, 1, 2 ] )
 [ 5, 9, 4, 1, 6, 10, 2, 3, 7, 8 ]
 </pre></div>
 
+<p><a id="X87414ACA85FF28E3" name="X87414ACA85FF28E3"></a></p>
+
+<h5>7.3-18 DigraphSmallestLastOrder</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DigraphSmallestLastOrder</code>( <var class="Arg">digraph</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: A list of vertices.</p>
+
+<p><code class="code">DigraphSmallestLastOrder</code> returns a list <code class="code">order</code> containing each of the vertices of <var class="Arg">digraph</var> in smallest-last order, defined as follows:</p>
+
+<p>Let <span class="SimpleMath">D_n</span> be <var class="Arg">digraph</var>. For <span class="SimpleMath">i = n, n-1, ..., 1</span>, the vertex <code class="code">order[i]</code> is a vertex of minimum degree in <span class="SimpleMath">D_i</span>, and <span class="SimpleMath">D_i-1</span> is the subdigraph of <span class="SimpleMath">D_i</span> induced by removing <code class="code">order[i]</code>. The degree of a vertex here is the sum of the number of out- and in-neighbours.</p>
+
+<p>The result is not unique in general, since there may be several vertices of minimum degree at any step; <code class="code">DigraphSmallestLastOrder</code> tiebreaks by taking the smallest such vertex.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D1 := Digraph([[2], [1, 3], [2]]);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DigraphSmallestLastOrder(D1);</span>
+[ 3, 2, 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D2 := CompleteDigraph(3);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">DigraphSmallestLastOrder(D2);</span>
+[ 3, 2, 1 ]
+</pre></div>
+
 <p><a id="X807D49358529A37C" name="X807D49358529A37C"></a></p>
 
-<h5>7.3-18 ChromaticNumber</h5>
+<h5>7.3-19 ChromaticNumber</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ChromaticNumber</code>( <var class="Arg">digraph</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
 <p>Returns: A non-negative integer.</p>
 
 <p>A <em>proper colouring</em> of a digraph is a labelling of its vertices in such a way that adjacent vertices have different labels. Equivalently, a proper digraph colouring can be defined to be a <code class="func">DigraphEpimorphism</code> (<a href="chap7.html#X7CB5AD9F861684FD"><span class="RefLink">7.3-6</span></a>) from a digraph onto a complete digraph.</p>
 
-<p>If <var class="Arg">digraph</var> is a digraph without loops (see <code class="func">DigraphHasLoops</code> (<a href="chap6.html#X7D92935C7D535187"><span class="RefLink">6.2-1</span></a>), then <code class="code">ChromaticNumber</code> returns the least non-negative integer <code class="code">n</code> such that there is a proper colouring of <var class="Arg">digraph</var> with <code class="code">n</code> colours. In other words, for a digraph with at least one vertex, <code class="code">ChromaticNumber</code> returns the least number <code class="code">n</code> such that <code class="code">DigraphColouring(<var class="Arg">digraph</var>, n)</code> does not return <code class="keyw">fail</code>. See <code class="func">DigraphColouring</code> (<a href="chap7.html#X86D0A74B83D6B9A7"><span class="RefLink">7.3-15</span></a>).</p>
+<p>If <var class="Arg">digraph</var> is a digraph without loops (see <code class="func">DigraphHasLoops</code> (<a href="chap6.html#X7D92935C7D535187"><span class="RefLink">6.2-1</span></a>)), then <code class="code">ChromaticNumber</code> returns the least non-negative integer <code class="code">n</code> such that there is a proper colouring of <var class="Arg">digraph</var> with <code class="code">n</code> colours. In other words, for a digraph with at least one vertex, <code class="code">ChromaticNumber</code> returns the least number <code class="code">n</code> such that <code class="code">DigraphColouring(<var class="Arg">digraph</var>, n)</code> does not return <code class="keyw">fail</code>. See <code class="func">DigraphColouring</code> (<a href="chap7.html#X86D0A74B83D6B9A7"><span class="RefLink">7.3-15</span></a>).</p>
 
 <p>It is possible to select the algorithm to compute the chromatic number via the use of value options. The permitted algorithms and values to pass as options are:</p>
 
@@ -1768,7 +1792,7 @@ Transformation( [ 1, 2, 1, 2, 1, 2, 1, 2, 1, 2 ] )
 
 <p><a id="X863487EF7D64EF56" name="X863487EF7D64EF56"></a></p>
 
-<h5>7.3-19 DigraphCore</h5>
+<h5>7.3-20 DigraphCore</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DigraphCore</code>( <var class="Arg">D</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
 <p>Returns: A list of positive integers.</p>
@@ -1795,7 +1819,7 @@ Transformation( [ 1, 2, 1, 2, 1, 2, 1, 2, 1, 2 ] )
 
 <p><a id="X7EEA340C81FCA52D" name="X7EEA340C81FCA52D"></a></p>
 
-<h5>7.3-20 LatticeDigraphEmbedding</h5>
+<h5>7.3-21 LatticeDigraphEmbedding</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LatticeDigraphEmbedding</code>( <var class="Arg">L1</var>, <var class="Arg">L2</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: A transformation, or <code class="keyw">fail</code>.</p>
@@ -1820,7 +1844,7 @@ fail
 
 <p><a id="X7E183D4979D324EF" name="X7E183D4979D324EF"></a></p>
 
-<h5>7.3-21 IsLatticeHomomorphism</h5>
+<h5>7.3-22 IsLatticeHomomorphism</h5>
 
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLatticeHomomorphism</code>( <var class="Arg">L1</var>, <var class="Arg">L2</var>, <var class="Arg">map</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLatticeEpimorphism</code>( <var class="Arg">L1</var>, <var class="Arg">L2</var>, <var class="Arg">map</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>

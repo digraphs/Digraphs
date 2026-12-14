@@ -102,7 +102,7 @@
 <tr>
 <td class="tdleft"><code class="code">CompleteGraph</code></td>
 <td class="tdleft"><code class="func">CompleteDigraph</code> (<a href="chap3_mj.html#X812417E278198D9C"><span class="RefLink">3.5-13</span></a>)</td>
-<td class="tdleft">Note that, unlike in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> , the argument to <code class="func">CompleteDigraph</code> (<a href="chap3_mj.html#X812417E278198D9C"><span class="RefLink">3.5-13</span></a>) is simply a non-negative integer indicating the number of vertices. By default a complete digraph in <strong class="pkg">Digraphs</strong> does not have any loops. If you want a complete digraph with loops at every vertex, then use <code class="func">DigraphAddAllLoops</code> (<a href="chap3_mj.html#X8167A50A83256ED1"><span class="RefLink">3.3-45</span></a>).</td>
+<td class="tdleft">Note that, unlike in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> , the argument to <code class="func">CompleteDigraph</code> (<a href="chap3_mj.html#X812417E278198D9C"><span class="RefLink">3.5-13</span></a>) is simply a non-negative integer indicating the number of vertices. By default a complete digraph in <strong class="pkg">Digraphs</strong> does not have any loops. If you want a complete digraph with loops at every vertex, then use <code class="func">DigraphAddAllLoops</code> (<a href="chap3_mj.html#X8167A50A83256ED1"><span class="RefLink">3.3-47</span></a>).</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">JohnsonGraph</code></td>
@@ -116,12 +116,12 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">AddEdgeOrbit</code></td>
-<td class="tdleft"><code class="func">DigraphAddEdgeOrbit</code> (<a href="chap3_mj.html#X7BE5C7028760B053"><span class="RefLink">3.3-18</span></a>)</td>
+<td class="tdleft"><code class="func">DigraphAddEdgeOrbit</code> (<a href="chap3_mj.html#X7BE5C7028760B053"><span class="RefLink">3.3-20</span></a>)</td>
 <td class="tdleft">Note that, unlike in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> , digraphs in <strong class="pkg">Digraphs</strong> are immutable, and this operation returns a new digraph, i.e. it does not modify the digraph given as an argument.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">RemoveEdgeOrbit</code></td>
-<td class="tdleft"><code class="func">DigraphRemoveEdgeOrbit</code> (<a href="chap3_mj.html#X85981D9187F49018"><span class="RefLink">3.3-23</span></a>)</td>
+<td class="tdleft"><code class="func">DigraphRemoveEdgeOrbit</code> (<a href="chap3_mj.html#X85981D9187F49018"><span class="RefLink">3.3-25</span></a>)</td>
 <td class="tdleft">Note that, unlike in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> , digraphs in <strong class="pkg">Digraphs</strong> are immutable, and this operation returns a new digraph, i.e. it does not modify the digraph given as an argument.</td>
 </tr>
 <tr>
@@ -216,18 +216,18 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">Distance</code></td>
-<td class="tdleft"><code class="func">DigraphShortestDistance</code> (<a href="chap5_mj.html#X8104A9D37BCD8A05"><span class="RefLink">5.4-2</span></a>)</td>
-<td class="tdleft">The operation <code class="func">DigraphShortestDistance</code> (<a href="chap5_mj.html#X8104A9D37BCD8A05"><span class="RefLink">5.4-2</span></a>) behaves the same as <code class="code">Distance</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> .</td>
+<td class="tdleft"><code class="func">DigraphShortestDistance</code> (<a href="chap5_mj.html#X8104A9D37BCD8A05"><span class="RefLink">5.4-6</span></a>)</td>
+<td class="tdleft">The operation <code class="func">DigraphShortestDistance</code> (<a href="chap5_mj.html#X8104A9D37BCD8A05"><span class="RefLink">5.4-6</span></a>) behaves the same as <code class="code">Distance</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> .</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">Diameter</code></td>
-<td class="tdleft"><code class="func">DigraphDiameter</code> (<a href="chap5_mj.html#X7F16B9EB8398459C"><span class="RefLink">5.4-1</span></a>)</td>
-<td class="tdleft">The attribute <code class="func">DigraphDiameter</code> (<a href="chap5_mj.html#X7F16B9EB8398459C"><span class="RefLink">5.4-1</span></a>) behaves the same as <code class="code">Diameter</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> .</td>
+<td class="tdleft"><code class="func">DigraphDiameter</code> (<a href="chap5_mj.html#X7F16B9EB8398459C"><span class="RefLink">5.4-2</span></a>)</td>
+<td class="tdleft">The attribute <code class="func">DigraphDiameter</code> (<a href="chap5_mj.html#X7F16B9EB8398459C"><span class="RefLink">5.4-2</span></a>) behaves the same as <code class="code">Diameter</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> .</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">Girth</code></td>
-<td class="tdleft"><code class="func">DigraphUndirectedGirth</code> (<a href="chap5_mj.html#X84688B337BDDBB09"><span class="RefLink">5.4-8</span></a>)</td>
-<td class="tdleft">The attribute <code class="func">DigraphUndirectedGirth</code> (<a href="chap5_mj.html#X84688B337BDDBB09"><span class="RefLink">5.4-8</span></a>) behaves the same as <code class="code">Girth</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> except that in the case that the argument is a forest, <code class="keyw">infinity</code> is returned by <strong class="pkg">Digraphs</strong> whereas <code class="code">-1</code> is returned by <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> .</td>
+<td class="tdleft"><code class="func">DigraphUndirectedGirth</code> (<a href="chap5_mj.html#X84688B337BDDBB09"><span class="RefLink">5.4-12</span></a>)</td>
+<td class="tdleft">The attribute <code class="func">DigraphUndirectedGirth</code> (<a href="chap5_mj.html#X84688B337BDDBB09"><span class="RefLink">5.4-12</span></a>) behaves the same as <code class="code">Girth</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> except that in the case that the argument is a forest, <code class="keyw">infinity</code> is returned by <strong class="pkg">Digraphs</strong> whereas <code class="code">-1</code> is returned by <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> .</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">IsConnectedGraph</code></td>
@@ -316,28 +316,28 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">ConnectedComponent</code></td>
-<td class="tdleft"><code class="func">DigraphConnectedComponent</code> (<a href="chap5_mj.html#X8484EC557810CD31"><span class="RefLink">5.4-10</span></a>)</td>
-<td class="tdleft">When applied to a simple di/graph and a vertex, <code class="code">ConnectedComponent</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphConnectedComponent</code> (<a href="chap5_mj.html#X8484EC557810CD31"><span class="RefLink">5.4-10</span></a>). <code class="func">DigraphConnectedComponent</code> (<a href="chap5_mj.html#X8484EC557810CD31"><span class="RefLink">5.4-10</span></a>) can also be applied to non-simple graphs (in the language of <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> ).</td>
+<td class="tdleft"><code class="func">DigraphConnectedComponent</code> (<a href="chap5_mj.html#X8484EC557810CD31"><span class="RefLink">5.4-14</span></a>)</td>
+<td class="tdleft">When applied to a simple di/graph and a vertex, <code class="code">ConnectedComponent</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphConnectedComponent</code> (<a href="chap5_mj.html#X8484EC557810CD31"><span class="RefLink">5.4-14</span></a>). <code class="func">DigraphConnectedComponent</code> (<a href="chap5_mj.html#X8484EC557810CD31"><span class="RefLink">5.4-14</span></a>) can also be applied to non-simple graphs (in the language of <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> ).</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">ConnectedComponents</code></td>
-<td class="tdleft"><code class="func">DigraphConnectedComponents</code> (<a href="chap5_mj.html#X842FAD6A7B835977"><span class="RefLink">5.4-9</span></a>)</td>
-<td class="tdleft">When applied to a simple di/graph, <code class="code">ConnectedComponents</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphConnectedComponents</code> (<a href="chap5_mj.html#X842FAD6A7B835977"><span class="RefLink">5.4-9</span></a>). <code class="func">DigraphConnectedComponents</code> (<a href="chap5_mj.html#X842FAD6A7B835977"><span class="RefLink">5.4-9</span></a>) can also be applied to non-simple graphs (in the language of <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> ).</td>
+<td class="tdleft"><code class="func">DigraphConnectedComponents</code> (<a href="chap5_mj.html#X842FAD6A7B835977"><span class="RefLink">5.4-13</span></a>)</td>
+<td class="tdleft">When applied to a simple di/graph, <code class="code">ConnectedComponents</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphConnectedComponents</code> (<a href="chap5_mj.html#X842FAD6A7B835977"><span class="RefLink">5.4-13</span></a>). <code class="func">DigraphConnectedComponents</code> (<a href="chap5_mj.html#X842FAD6A7B835977"><span class="RefLink">5.4-13</span></a>) can also be applied to non-simple graphs (in the language of <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> ).</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">Bicomponents</code></td>
-<td class="tdleft"><code class="func">DigraphBicomponents</code> (<a href="chap5_mj.html#X7F1B5A2782F598B1"><span class="RefLink">5.4-13</span></a>)</td>
-<td class="tdleft">When applied to a simple bipartite di/graph, <code class="code">Bicomponents</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphBicomponents</code> (<a href="chap5_mj.html#X7F1B5A2782F598B1"><span class="RefLink">5.4-13</span></a>). The definition of <code class="func">IsBipartiteDigraph</code> (<a href="chap6_mj.html#X860CFB0C8665F356"><span class="RefLink">6.2-3</span></a>) does not require its argument to be simple (in the language of <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> ), i.e. the bipartite graphs in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> are a proper subset of the bipartite digraphs in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">DigraphBicomponents</code> (<a href="chap5_mj.html#X7F1B5A2782F598B1"><span class="RefLink">5.4-17</span></a>)</td>
+<td class="tdleft">When applied to a simple bipartite di/graph, <code class="code">Bicomponents</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphBicomponents</code> (<a href="chap5_mj.html#X7F1B5A2782F598B1"><span class="RefLink">5.4-17</span></a>). The definition of <code class="func">IsBipartiteDigraph</code> (<a href="chap6_mj.html#X860CFB0C8665F356"><span class="RefLink">6.2-3</span></a>) does not require its argument to be simple (in the language of <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> ), i.e. the bipartite graphs in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> are a proper subset of the bipartite digraphs in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">DistanceSet</code></td>
-<td class="tdleft"><code class="func">DigraphDistanceSet</code> (<a href="chap5_mj.html#X7CB7DDCD84621D38"><span class="RefLink">5.4-5</span></a>)</td>
-<td class="tdleft"><code class="code">DistanceSet</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphDistanceSet</code> (<a href="chap5_mj.html#X7CB7DDCD84621D38"><span class="RefLink">5.4-5</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">DigraphDistanceSet</code> (<a href="chap5_mj.html#X7CB7DDCD84621D38"><span class="RefLink">5.4-9</span></a>)</td>
+<td class="tdleft"><code class="code">DistanceSet</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphDistanceSet</code> (<a href="chap5_mj.html#X7CB7DDCD84621D38"><span class="RefLink">5.4-9</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">Layers</code></td>
-<td class="tdleft"><code class="func">DigraphLayers</code> (<a href="chap5_mj.html#X870E04307C5F213F"><span class="RefLink">5.4-36</span></a>)</td>
-<td class="tdleft"><code class="code">Layers</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphLayers</code> (<a href="chap5_mj.html#X870E04307C5F213F"><span class="RefLink">5.4-36</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">DigraphLayers</code> (<a href="chap5_mj.html#X870E04307C5F213F"><span class="RefLink">5.4-43</span></a>)</td>
+<td class="tdleft"><code class="code">Layers</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphLayers</code> (<a href="chap5_mj.html#X870E04307C5F213F"><span class="RefLink">5.4-43</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">IndependentSet</code></td>
@@ -371,13 +371,13 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">DistanceGraph</code></td>
-<td class="tdleft"><code class="func">DistanceDigraph</code> (<a href="chap3_mj.html#X865436437DF95FEF"><span class="RefLink">3.3-46</span></a>)</td>
-<td class="tdleft"><code class="code">DistanceGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DistanceDigraph</code> (<a href="chap3_mj.html#X865436437DF95FEF"><span class="RefLink">3.3-46</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">DistanceDigraph</code> (<a href="chap3_mj.html#X865436437DF95FEF"><span class="RefLink">3.3-48</span></a>)</td>
+<td class="tdleft"><code class="code">DistanceGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DistanceDigraph</code> (<a href="chap3_mj.html#X865436437DF95FEF"><span class="RefLink">3.3-48</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">ComplementGraph</code></td>
-<td class="tdleft"><code class="func">DigraphDual</code> (<a href="chap3_mj.html#X7F71D99D852B130F"><span class="RefLink">3.3-11</span></a>)</td>
-<td class="tdleft"><code class="func">DigraphDual</code> (<a href="chap3_mj.html#X7F71D99D852B130F"><span class="RefLink">3.3-11</span></a>) in <strong class="pkg">Digraphs</strong> is equivalent to <code class="code">ComplementGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> with the optional argument <var class="Arg">comploops</var> set to <code class="keyw">true</code> (loops/nonloops are complemented).</td>
+<td class="tdleft"><code class="func">DigraphDual</code> (<a href="chap3_mj.html#X7F71D99D852B130F"><span class="RefLink">3.3-13</span></a>)</td>
+<td class="tdleft"><code class="func">DigraphDual</code> (<a href="chap3_mj.html#X7F71D99D852B130F"><span class="RefLink">3.3-13</span></a>) in <strong class="pkg">Digraphs</strong> is equivalent to <code class="code">ComplementGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> with the optional argument <var class="Arg">comploops</var> set to <code class="keyw">true</code> (loops/nonloops are complemented).</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">PointGraph</code></td>
@@ -386,8 +386,8 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">EdgeGraph</code></td>
-<td class="tdleft"><code class="func">EdgeUndirectedDigraph</code> (<a href="chap3_mj.html#X8364C6F17A1680CB"><span class="RefLink">3.3-42</span></a>)</td>
-<td class="tdleft"><code class="code">EdgeGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">EdgeUndirectedDigraph</code> (<a href="chap3_mj.html#X8364C6F17A1680CB"><span class="RefLink">3.3-42</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">EdgeUndirectedDigraph</code> (<a href="chap3_mj.html#X8364C6F17A1680CB"><span class="RefLink">3.3-44</span></a>)</td>
+<td class="tdleft"><code class="code">EdgeGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">EdgeUndirectedDigraph</code> (<a href="chap3_mj.html#X8364C6F17A1680CB"><span class="RefLink">3.3-44</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">SwitchedGraph</code></td>
@@ -396,8 +396,8 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">UnderlyingGraph</code></td>
-<td class="tdleft"><code class="func">DigraphSymmetricClosure</code> (<a href="chap3_mj.html#X874883DD7DD450C4"><span class="RefLink">3.3-12</span></a>)</td>
-<td class="tdleft"><code class="code">UnderlyingGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphSymmetricClosure</code> (<a href="chap3_mj.html#X874883DD7DD450C4"><span class="RefLink">3.3-12</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">DigraphSymmetricClosure</code> (<a href="chap3_mj.html#X874883DD7DD450C4"><span class="RefLink">3.3-14</span></a>)</td>
+<td class="tdleft"><code class="code">UnderlyingGraph</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">DigraphSymmetricClosure</code> (<a href="chap3_mj.html#X874883DD7DD450C4"><span class="RefLink">3.3-14</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">QuotientGraph</code></td>
@@ -406,8 +406,8 @@
 </tr>
 <tr>
 <td class="tdleft"><code class="code">BipartiteDouble</code></td>
-<td class="tdleft"><code class="func">BipartiteDoubleDigraph</code> (<a href="chap3_mj.html#X7C6E6CB284982C7A"><span class="RefLink">3.3-44</span></a>)</td>
-<td class="tdleft"><code class="code">BipartiteDouble</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">BipartiteDoubleDigraph</code> (<a href="chap3_mj.html#X7C6E6CB284982C7A"><span class="RefLink">3.3-44</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
+<td class="tdleft"><code class="func">BipartiteDoubleDigraph</code> (<a href="chap3_mj.html#X7C6E6CB284982C7A"><span class="RefLink">3.3-46</span></a>)</td>
+<td class="tdleft"><code class="code">BipartiteDouble</code> in <span class="URL"><a href="https://gap-packages.github.io/grape">GRAPE</a></span> is equivalent to <code class="func">BipartiteDoubleDigraph</code> (<a href="chap3_mj.html#X7C6E6CB284982C7A"><span class="RefLink">3.3-46</span></a>) in <strong class="pkg">Digraphs</strong>.</td>
 </tr>
 <tr>
 <td class="tdleft"><code class="code">GeodesicsGraph</code></td>
