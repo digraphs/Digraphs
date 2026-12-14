@@ -391,88 +391,66 @@ DIGRAPHS_CheckContractEdgeDigraph := function(D, u, v)
 
 end;
 
+DIGRAPHS_ContractedEdgeLabel := function(D, edges)
+  local labels;
+  labels := List(Filtered(edges, e -> IsDigraphEdge(D, e[1], e[2])),
+                 e -> DigraphEdgeLabel(D, e[1], e[2]));
+  # If edge was not merged, keep original label.
+  if Length(labels) = 1 then
+    return labels[1];
+  fi;
+  return labels;
+end;
+
 InstallMethod(DigraphContractEdge,
 "for a mutable digraph and two positive integers",
 [IsMutableDigraph, IsPosInt, IsPosInt],
 function(D, u, v)
-  local w, neighbours, transformations_to_edge, transformations_to_old_edges,
-  old_edge, new_edge, neighbour, t, vertices, edge_label;
+  local w, in_nbs, out_nbs, loops_to_add, edge_assigned, x;
 
   DIGRAPHS_CheckContractEdgeDigraph(D, u, v);
 
-  # if (v, u) is an edge, disallow loops, so remove (v, u)
-  if IsDigraphEdge(D, v, u) then
-    DigraphRemoveEdge(D, v, u);
-  fi;
+  edge_assigned := HaveEdgeLabelsBeenAssigned(D);
+  in_nbs := Difference(Union(InNeighboursOfVertex(D, u),
+                            InNeighboursOfVertex(D, v)), [u, v]);
+  out_nbs := Difference(Union(OutNeighboursOfVertex(D, u),
+                            OutNeighboursOfVertex(D, v)), [u, v]);
 
-  # remove the contracted edge
-  DigraphRemoveEdge(D, u, v);
+  # Edges which become a loop at the new vertex.
+  # Ignore [u, v] and [v, u], as it is to be contracted.
+  loops_to_add := Filtered([[u, u], [v, v]],
+                          e -> IsDigraphEdge(D, e[1], e[2]));
 
-  # Find vertex neighbours of u and v to construct new incident edges of w
+  DigraphAddVertex(D, [DigraphVertexLabel(D, u), DigraphVertexLabel(D, v)]);
+  w := DigraphNrVertices(D);
 
-  neighbours := [Immutable(InNeighboursOfVertex(D, u)),
-                 Immutable(InNeighboursOfVertex(D, v)),
-                 Immutable(OutNeighboursOfVertex(D, u)),
-                 Immutable(OutNeighboursOfVertex(D, v))];
-
-  # immutable reference to old edge labels to add to any
-  # new transformed incident edges
-
-  DigraphAddVertex(D, [DigraphVertexLabel(D, u),
-                       DigraphVertexLabel(D, v)]);  # add vertex w
-
-  vertices := DigraphVertices(D);
-  w := Length(vertices);  # w is the new vertex identifier
-
-  # Handle loops from edges u or w, with the same source / range
-  # No relevant edges are removed from D until vertices are removed
-  # So old edge labls are taken from D
-
-  if IsDigraphEdge(D, u, u) and IsDigraphEdge(D, v, v) then
+  # Handle loops.
+  if not IsEmpty(loops_to_add) then
     DigraphAddEdge(D, w, w);
-    edge_label := [DigraphEdgeLabel(D, u, u), DigraphEdgeLabel(D, w, w)];
-    SetDigraphEdgeLabel(D, w, w, edge_label);
-  elif IsDigraphEdge(D, u, u) then
-      DigraphAddEdge(D, w, w);
-      edge_label := DigraphEdgeLabel(D, u, u);
-      SetDigraphEdgeLabel(D, w, w, edge_label);
-  elif IsDigraphEdge(D, v, v) then
-      DigraphAddEdge(D, w, w);
-      edge_label := DigraphEdgeLabel(D, v, v);
-      SetDigraphEdgeLabel(D, w, w, edge_label);
+    if edge_assigned then
+      SetDigraphEdgeLabel(D, w, w,
+                          DIGRAPHS_ContractedEdgeLabel(D, loops_to_add));
+    fi;
   fi;
 
-  # translate edges based on neighbours
-
-  # transformation functions translating neighbours to their new edge
-  transformations_to_edge := [{x, y} -> [x, y],
-                              {x, y} -> [x, y],
-                              {x, y} -> [y, x],
-                              {x, y} -> [y, x]];
-
-  # transformation functions translating neighbours
-  # to their original edge in D
-
-  transformations_to_old_edges := [e -> [e, u],
-                                   e -> [e, v],
-                                   e -> [u, e],
-                                   e -> [v, e]];
-
-  # Add translated new edges, and setup edge labels
-
-  for t in [1 .. Length(transformations_to_edge)] do
-    for neighbour in neighbours[t] do
-        new_edge := transformations_to_edge[t](neighbour, w);
-        old_edge := transformations_to_old_edges[t](neighbour);
-        edge_label := DigraphEdgeLabel(D, old_edge[1], old_edge[2]);
-        DigraphAddEdge(D, new_edge);
-        SetDigraphEdgeLabel(D, new_edge[1], new_edge[2], edge_label);
-    od;
+  for x in in_nbs do
+    DigraphAddEdge(D, x, w);
+    if edge_assigned then
+      SetDigraphEdgeLabel(D, x, w,
+                          DIGRAPHS_ContractedEdgeLabel(D, [[x, u], [x, v]]));
+    fi;
   od;
 
-  DigraphRemoveVertices(D, [u, v]);  # remove the vertices of the
-                                     # contracted edge (and therefore,
-                                     # all its incident edges)
+  for x in out_nbs do
+    DigraphAddEdge(D, w, x);
+    if edge_assigned then
+      SetDigraphEdgeLabel(D, w, x,
+                          DIGRAPHS_ContractedEdgeLabel(D, [[u, x], [v, x]]));
+    fi;
+  od;
+
+  # This also removes edges incident to u & v, ([u, v] and [v, u] included).
+  DigraphRemoveVertices(D, [u, v]);
   return D;
 end);
 
@@ -480,117 +458,67 @@ InstallMethod(DigraphContractEdge,
 "for an immutable digraph and two positive integers",
 [IsImmutableDigraph, IsPosInt, IsPosInt],
 function(D, u, v)
-  local w, neighbours, transformations_to_edge, transformations_to_old_edges,
-  existing_edges, edges_to_not_include, new_digraph, new_edge, old_edge,
-  neighbour, t, vertices, edge_label;
+  local new_digraph, w, in_nbs, out_nbs, loops_to_add, existing_edges,
+  edge_assigned, e, x;
 
   DIGRAPHS_CheckContractEdgeDigraph(D, u, v);
 
-  # Incident edges to [u, v] that will be transformed to be incident to w
-  edges_to_not_include := [];
+  edge_assigned := HaveEdgeLabelsBeenAssigned(D);
+  in_nbs := Difference(Union(InNeighboursOfVertex(D, u),
+                             InNeighboursOfVertex(D, v)), [u, v]);
+  out_nbs := Difference(Union(OutNeighboursOfVertex(D, u),
+                              OutNeighboursOfVertex(D, v)), [u, v]);
 
-  existing_edges := [];  # existing edges that should be re added
+  # Edges which become a loop at the new vertex.
+  # Ignore [u, v] and [v, u], as it is to be contracted.
+  loops_to_add := Filtered([[u, u], [v, v]],
+                           e -> IsDigraphEdge(D, e[1], e[2]));
 
-  # contracted edge should not be added to the new digraph
+  # Edges not incident to u or v, which remain unchanged.
+  existing_edges := Filtered(DigraphEdges(D),
+                             e -> not (e[1] in [u, v] or e[2] in [u, v]));
+
   new_digraph := NullDigraph(IsMutableDigraph, 0);
-
-  # if (v, u) is an edge, disallow loops, so remove (v, u)
-  if IsDigraphEdge(D, v, u) then
-     D := DigraphRemoveEdge(D, v, u);
-  fi;
-
-  D := DigraphRemoveEdge(D, u, v);  # remove the edge to be contracted
-
   DigraphAddVertices(new_digraph, DigraphVertexLabels(D));
-
-  # add vertex w with combined labels from u and v
   DigraphAddVertex(new_digraph, [DigraphVertexLabel(D, u),
-                   DigraphVertexLabel(D, v)]);  # add vertex w
+                                 DigraphVertexLabel(D, v)]);
+  w := DigraphNrVertices(new_digraph);
 
-  vertices := DigraphVertices(new_digraph);
-  w := Length(vertices);  # w is the new vertex identifier
-
-  # Handle loops from edges u or w, with the same source / range
-
-  if IsDigraphEdge(D, u, u) and IsDigraphEdge(D, v, v) then
+  # Handle loops.
+  if not IsEmpty(loops_to_add) then
     DigraphAddEdge(new_digraph, w, w);
-    SetDigraphEdgeLabel(new_digraph, w, w, [DigraphEdgeLabel(D, u, u),
-                                           DigraphEdgeLabel(D, v, v)]);
-  elif IsDigraphEdge(D, u, u) then
-    DigraphAddEdge(new_digraph, w, w);
-    SetDigraphEdgeLabel(new_digraph, w, w,
-                        DigraphEdgeLabel(D, u, u));
-  elif IsDigraphEdge(D, v, v) then
-    DigraphAddEdge(new_digraph, w, w);
-    SetDigraphEdgeLabel(new_digraph, w, w, DigraphEdgeLabel(D, v, v));
+    if edge_assigned then
+      SetDigraphEdgeLabel(new_digraph, w, w,
+                          DIGRAPHS_ContractedEdgeLabel(D, loops_to_add));
+    fi;
   fi;
 
-  # if there were loops in D at the vertices u or w, don't include these edges,
-  # but include a new loop at w
-
-  Append(edges_to_not_include, [[u, u], [v, v]]);
-
-  # Find vertex neighbours of u and v to construct new incident edges of w
-
-  neighbours := [InNeighboursOfVertex(D, u),
-                 InNeighboursOfVertex(D, v),
-                 OutNeighboursOfVertex(D, u),
-                 OutNeighboursOfVertex(D, v)];
-
-  # translate edges based on neighbours
-
-  # transformation functions translating neighbours to their new edge
-
-  transformations_to_edge := [{x, y} -> [x, y], {x, y} -> [x, y],
-                              {x, y} -> [y, x], {x, y} -> [y, x]];
-
-  # transformation functions translating neighbours to their original edge in D
-
-  transformations_to_old_edges := [e -> [e, u],
-                                   e -> [e, v],
-                                   e -> [u, e],
-                                   e -> [v, e]];
-
-  # remove edges that will be adjusted
-
-  for t in [1 .. Length(transformations_to_old_edges)] do
-    Append(edges_to_not_include, List(neighbours[t],
-                                      transformations_to_old_edges[t]));
+  for x in in_nbs do
+    DigraphAddEdge(new_digraph, x, w);
+    if edge_assigned then
+      SetDigraphEdgeLabel(new_digraph, x, w,
+                          DIGRAPHS_ContractedEdgeLabel(D, [[x, u], [x, v]]));
+    fi;
   od;
 
-  # Find edges that should be included, but remain the same
-
-  Sort(edges_to_not_include);
-  Append(existing_edges, ShallowCopy(DigraphEdges(D)));
-  Sort(existing_edges);
-  SubtractSet(existing_edges, edges_to_not_include);
-
-  # Add translated new edges, and setup edge labels
-
-  for t in [1 .. Length(transformations_to_edge)] do
-    for neighbour in neighbours[t] do
-        new_edge := transformations_to_edge[t](neighbour, w);
-
-        # old_edge is what the new transformed edge was previously
-        old_edge := transformations_to_old_edges[t](neighbour);
-        edge_label := DigraphEdgeLabel(D, old_edge[1], old_edge[2]);
-        new_digraph := DigraphAddEdge(new_digraph, new_edge);
-        SetDigraphEdgeLabel(new_digraph, new_edge[1], new_edge[2], edge_label);
-    od;
+  for x in out_nbs do
+    DigraphAddEdge(new_digraph, w, x);
+    if edge_assigned then
+      SetDigraphEdgeLabel(new_digraph, w, x,
+                          DIGRAPHS_ContractedEdgeLabel(D, [[u, x], [v, x]]));
+    fi;
   od;
 
-  # Add the existing edges that have not changed,
-  # and set their edge labels to that of the previous digraph
-
-  for new_edge in existing_edges do
-    new_digraph := DigraphAddEdge(new_digraph, new_edge);
-    SetDigraphEdgeLabel(new_digraph, new_edge[1], new_edge[2],
-                        DigraphEdgeLabel(D, new_edge[1], new_edge[2]));
+  for e in existing_edges do
+    DigraphAddEdge(new_digraph, e);
+    if edge_assigned then
+      SetDigraphEdgeLabel(new_digraph, e[1], e[2],
+                          DigraphEdgeLabel(D, e[1], e[2]));
+    fi;
   od;
 
-  # remove the vertices of the contracted edge
-  return MakeImmutable(DigraphRemoveVertices(new_digraph, [u, v]));
-
+  DigraphRemoveVertices(new_digraph, [u, v]);
+  return MakeImmutable(new_digraph);
 end);
 
 InstallMethod(DigraphContractEdge,

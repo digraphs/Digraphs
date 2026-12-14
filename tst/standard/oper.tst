@@ -3400,6 +3400,67 @@ gap> DigraphEdges(D);
 gap> DigraphVertexLabels(D);
 [ 1, 2, 3, 6, [ 4, 5 ] ]
 
+# DigraphContractEdge: Common out-neighbours.
+gap> D := Digraph([[2, 3, 4], [3, 4], [], []]);;
+gap> D1 := DigraphContractEdge(D, 1, 2);;
+gap> IsMultiDigraph(D1);
+false
+gap> Set(DigraphEdges(D1));
+[ [ 3, 1 ], [ 3, 2 ] ]
+gap> DigraphVertexLabels(D1);
+[ 3, 4, [ 1, 2 ] ]
+gap> D := Digraph(IsMutableDigraph, [[2, 3, 4], [3, 4], [], []]);;
+gap> DigraphContractEdge(D, 1, 2);;
+gap> Set(DigraphEdges(D));
+[ [ 3, 1 ], [ 3, 2 ] ]
+gap> DigraphVertexLabels(D);
+[ 3, 4, [ 1, 2 ] ]
+
+# DigraphContractEdge: Common in-neighbours.
+gap> D := Digraph([[2], [], [1, 2], [1, 2]]);;
+gap> D1 := DigraphContractEdge(D, 1, 2);;
+gap> Set(DigraphEdges(D1));
+[ [ 1, 3 ], [ 2, 3 ] ]
+gap> DigraphVertexLabels(D1);
+[ 3, 4, [ 1, 2 ] ]
+gap> D := Digraph(IsMutableDigraph, [[2], [], [1, 2], [1, 2]]);;
+gap> DigraphContractEdge(D, 1, 2);;
+gap> Set(DigraphEdges(D));
+[ [ 1, 3 ], [ 2, 3 ] ]
+gap> DigraphVertexLabels(D);
+[ 3, 4, [ 1, 2 ] ]
+
+# DigraphContractEdge: Label tests - unassigned, unaffected, merged.
+gap> D := Digraph(IsMutableDigraph, [[2, 3], [3], []]);;
+gap> HaveEdgeLabelsBeenAssigned(D);
+false
+gap> DigraphContractEdge(D, 1, 2);;
+gap> HaveEdgeLabelsBeenAssigned(D);
+false
+gap> D := Digraph([[2], [], [], [3]]);;
+gap> SetDigraphEdgeLabel(D, 4, 3, "a");;
+gap> D1 := DigraphContractEdge(D, 1, 2);;
+gap> DigraphEdgeLabel(D1, 2, 1);
+"a"
+gap> D := Digraph([[2, 3], [3], [], [1, 2]]);;
+gap> SetDigraphEdgeLabel(D, 1, 3, "a");;
+gap> SetDigraphEdgeLabel(D, 2, 3, "b");;
+gap> SetDigraphEdgeLabel(D, 4, 1, "c");;
+gap> D1 := DigraphMutableCopy(D);;
+gap> D2 := DigraphContractEdge(D, 1, 2);;
+gap> DigraphContractEdge(D1, 1, 2);;
+gap> DigraphEdgeLabel(D2, 3, 1);
+[ "a", "b" ]
+gap> DigraphEdgeLabel(D2, 2, 3);
+[ "c", 1 ]
+gap> D1 = D2;
+true
+gap> DigraphVertexLabels(D1) = DigraphVertexLabels(D2);
+true
+gap> ForAll(DigraphEdges(D1), e -> DigraphEdgeLabel(D1, e[1], e[2])
+>                                   = DigraphEdgeLabel(D2, e[1], e[2]));
+true
+
 # DigraphColourRefinement
 gap> D := Digraph([[3], [], [1, 9], [], [10], [7, 8, 9], [6, 8], [6, 7], [3, 6, 10], [5, 9]]);;
 gap> DigraphColourRefinement(D);
