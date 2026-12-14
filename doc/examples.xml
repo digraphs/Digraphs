@@ -1686,3 +1686,66 @@ gap> ChromaticNumber(D);
   </Description>
 </ManSection>
 <#/GAPDoc>
+
+<#GAPDoc Label="KnuthDigraph">
+<ManSection>
+  <Oper Name="KnuthDigraph" Arg="[filt, ]m"/>
+  <Returns>A digraph.</Returns>
+  <Description>
+    If <A>m</A> is a positive integer, then this operation returns the
+    <E>Knuth digraph</E> with <M><A>m</A> ^ 3</M> vertices and
+    <M>3 \cdot <A>m</A> ^ 3</M> edges, as in Knuth's paper
+    <URL Text="Claude's Cycles">https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf</URL>.
+    <P/>
+
+    The vertices correspond to triples <M>(x, y, z)</M> with
+    <M>0 &lt;= x, y, z &lt; <A>m</A></M>, where <M>(x, y, z)</M> corresponds to the
+    vertex <M>x + 1 + <A>m</A> \cdot y + <A>m</A> ^ 2 \cdot z</M> in the returned digraph.
+    Each vertex has three outgoing edges, one to the vertices obtained by adding 1
+    (modulo <A>m</A>) to exactly one of <M>x</M>, <M>y</M>, or <M>z</M>.
+    If <A>m</A> equals 1, then the result has a single vertex with three
+    loops, and so is a multidigraph. <P/>
+
+    See also <Ref Oper="KnuthDigraphCycle"/>. <P/>
+
+    &STANDARD_FILT_TEXT;
+
+    <Example><![CDATA[
+gap> KnuthDigraph(3);
+<immutable digraph with 27 vertices, 81 edges>
+gap> KnuthDigraph(IsMutableDigraph, 3);
+<mutable digraph with 27 vertices, 81 edges>
+]]></Example>
+  </Description>
+</ManSection>
+<#/GAPDoc>
+
+<#GAPDoc Label="KnuthDigraphCycle">
+<ManSection>
+  <Oper Name="KnuthDigraphCycle" Arg="modulus, cycle_index"/>
+  <Returns>A list of positive integers.</Returns>
+  <Description>
+    If <A>modulus</A> is an odd integer greater than <C>1</C> and <A>cycle_index</A> is
+    <C>0</C>, <C>1</C>, or <C>2</C>, then this operation returns the
+    <A>cycle_index</A>th directed Hamiltonian cycle in the decomposition of the edges of
+    <C>KnuthDigraph(<A>modulus</A>)</C> into three Hamiltonian cycles, given in
+    Knuth's paper
+    <URL Text="Claude's Cycles">https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf</URL>.
+    The cycle is returned as the list of its <C><A>modulus</A> ^ 3</C> vertices, in
+    the order they are visited, starting from vertex <C>1</C>. <P/>
+
+    The three cycles for <A>cycle_index</A> equal to <C>0</C>, <C>1</C>, and <C>2</C>
+    use every edge of <C>KnuthDigraph(<A>modulus</A>)</C> exactly once. <P/>
+
+    See also <Ref Oper="KnuthDigraph"/>.
+
+    <Example><![CDATA[
+gap> cycles := List([0 .. 2], c -> KnuthDigraphCycle(3, c));;
+gap> List(cycles, Length);
+[ 27, 27, 27 ]
+gap> ForAll(cycles, c -> Length(Set(c)) = 27);
+true
+]]></Example>
+  </Description>
+</ManSection>
+<#/GAPDoc>

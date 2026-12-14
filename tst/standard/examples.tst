@@ -8,7 +8,7 @@
 #############################################################################
 ##
 
-#@local D, G8_3, gr, grrt
+#@local D, G8_3, gr, grrt, m, cycles, edges
 gap> START_TEST("Digraphs package: standard/examples.tst");
 gap> LoadPackage("digraphs", false);;
 
@@ -861,6 +861,50 @@ gap> BurntPancakeGraph(5);
 <immutable symmetric digraph with 3840 vertices, 19200 edges>
 gap> BurntPancakeGraph(IsMutableDigraph, 1);
 <mutable digraph with 1 vertex, 1 edge>
+
+# KnuthDigraph
+gap> D := KnuthDigraph(3);
+<immutable digraph with 27 vertices, 81 edges>
+gap> IsMultiDigraph(D);
+false
+gap> KnuthDigraph(IsMutableDigraph, 3);
+<mutable digraph with 27 vertices, 81 edges>
+gap> KnuthDigraph(2);
+<immutable digraph with 8 vertices, 24 edges>
+gap> DigraphNrEdges(KnuthDigraph(1));
+3
+gap> IsMultiDigraph(KnuthDigraph(1));
+true
+gap> KnuthDigraph(0);
+Error, no method found! For debugging hints type ?Recovery from NoMethodFound
+Error, no 1st choice method found for `KnuthDigraph' on 1 arguments
+
+# KnuthDigraphCycle
+gap> Length(KnuthDigraphCycle(3, 0));
+27
+gap> List([0 .. 2], c -> KnuthDigraphCycle(3, c)[1]);
+[ 1, 1, 1 ]
+gap> for m in [3, 5, 7, 9] do
+>   D := KnuthDigraph(m);
+>   cycles := List([0 .. 2], c -> KnuthDigraphCycle(m, c));
+>   if not ForAll(cycles, c -> Length(Set(c)) = m ^ 3) then
+>     Print("not Hamiltonian for m = ", m, "\n");
+>   fi;
+>   edges := Concatenation(List(cycles,
+>                               c -> List([1 .. m ^ 3],
+>                                         i -> [c[i], c[i mod m ^ 3 + 1]])));
+>   if Length(edges) <> 3 * m ^ 3 or Set(edges) <> Set(DigraphEdges(D)) then
+>     Print("not a decomposition for m = ", m, "\n");
+>   fi;
+> od;
+gap> KnuthDigraphCycle(1, 0);
+Error, the 1st argument <modulus> must be an odd integer greater than 1,
+gap> KnuthDigraphCycle(4, 0);
+Error, the 1st argument <modulus> must be an odd integer greater than 1,
+gap> KnuthDigraphCycle(3, 3);
+Error, the 2nd argument <cycle_index> must be 0, 1, or 2,
+gap> KnuthDigraphCycle(3, -1);
+Error, the 2nd argument <cycle_index> must be 0, 1, or 2,
 
 #
 gap> DIGRAPHS_StopTest();

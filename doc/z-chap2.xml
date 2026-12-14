@@ -137,6 +137,8 @@
     <#Include Label="WebGraph">
     <#Include Label="WheelGraph">
     <#Include Label="WindmillGraph">
+    <#Include Label="KnuthDigraph">
+    <#Include Label="KnuthDigraphCycle">
   </Section>
 
 </Chapter>

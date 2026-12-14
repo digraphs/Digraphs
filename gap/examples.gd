@@ -223,3 +223,9 @@ DeclareOperation("PancakeGraph", [IsFunction, IsPosInt]);
 DeclareConstructor("BurntPancakeGraphCons", [IsDigraph, IsPosInt]);
 DeclareOperation("BurntPancakeGraph", [IsPosInt]);
 DeclareOperation("BurntPancakeGraph", [IsFunction, IsPosInt]);
+
+DeclareConstructor("KnuthDigraphCons", [IsDigraph, IsPosInt]);
+DeclareOperation("KnuthDigraph", [IsPosInt]);
+DeclareOperation("KnuthDigraph", [IsFunction, IsPosInt]);
+
+DeclareOperation("KnuthDigraphCycle", [IsPosInt, IsInt]);
