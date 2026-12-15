@@ -1492,7 +1492,8 @@ static Obj FuncDIGRAPH_HASH(Obj self, Obj digraph) {
     h = fmix(h + 0x9e3779b9);
   }
 
-  return INTOBJ_INT(h);
+  // h uses all bits of a UInt; keep only those that fit into a small integer
+  return INTOBJ_INT(h & INT_INTOBJ_MAX);
 }
 
 static Obj FuncDIGRAPH_EQUALS(Obj self, Obj digraph1, Obj digraph2) {
