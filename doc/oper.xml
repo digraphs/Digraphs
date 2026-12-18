@@ -2274,7 +2274,8 @@ false]]></Example>
     <P/>
 
     See <Ref Oper="DigraphShortestPath"/>. See also the analogous operation for
-    edge weighted digraphs <Ref Oper="EdgeWeightedDigraphShortestPaths"/>.
+    edge weighted digraphs
+    <Ref Attr="EdgeWeightedDigraphShortestPaths" Label="for a digraph"/>.
     <Example><![CDATA[
 gap> D := Digraph([[2, 3], [3], []]);
 <immutable digraph with 3 vertices, 3 edges>
