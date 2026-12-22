@@ -525,7 +525,7 @@ end);
 # Hamiltonian.
 # This function uses theorems 4.1 and 4.2 from the following paper:
 # Sufficient conditions for a digraph to be Hamiltonian
-# https://doi.org/10.1002/(SICI)1097-0118(199606)22:2%3C181::AID-JGT9%3E3.0.CO;2-J
+# doi:10.1002/(SICI)1097-0118(199606)22:2<181::AID-JGT9>3.0.CO;2-J
 # A vertex z dominates a pair of vertices {x, y} if z->x and z->y
 # A pair of vertices {x, y} dominates a vertex z if x->z and y->z
 # Theorem 4.1: a strongly connected digraph with n vertices in which every pair
