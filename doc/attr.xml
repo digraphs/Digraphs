@@ -1565,7 +1565,7 @@ gap> DigraphLongestSimpleCircuit(D);
     in the circuit does not matter.<P/>
 
     The attribute <C>DigraphAllUndirectedSimpleCircuits</C> ignores
-    multiple edges, and identifies a undirected simple circuit using only its subsequence
+    multiple edges, and identifies an undirected simple circuit using only its subsequence
     of vertices.
     See Section <Ref Subsect="DigraphAllSimpleCircuits" Style="Number" /> for more details
     on simple circuits.<P/>
@@ -1737,7 +1737,7 @@ gap> FacialWalks(D3, rot);
   <Description>
     Returns a Hamiltonian path if one exists, <K>fail</K> if not.<P/>
 
-    A <E>Hamiltonian path</E> of a digraph with <C>n</C> vertices is directed
+    A <E>Hamiltonian path</E> of a digraph with <C>n</C> vertices is a directed
     cycle of length <C>n</C>. If <A>digraph</A> is a digraph that contains a
     Hamiltonian path, then this function returns one, described in the form
     used by <Ref Attr="DigraphAllSimpleCircuits"/>. Note if <A>digraph</A> has
@@ -2595,7 +2595,7 @@ gap> D;
     least subgraph such that the (reflexive) transitive closure of the
     subgraph is equal to the (reflexive) transitive closure of <A>digraph</A>
     [see <Ref Oper="DigraphReflexiveTransitiveClosure"/>].
-    In order words, it is the least subgraph of <A>digraph</A> which
+    In other words, it is the least subgraph of <A>digraph</A> which
     retains the same reachability as <A>digraph</A>.<P/>
 
     If <A>digraph</A> is immutable, then a new immutable digraph is returned.
@@ -2665,7 +2665,7 @@ gap> D;
     Otherwise, the mutable digraph <A>digraph</A> is changed in-place into an
     undirected spanning tree of <A>digraph</A>.<P/>
 
-    Note that for an immutable digraph that has known undirected spanning tree,
+    Note that for an immutable digraph that has a known undirected spanning tree,
     the attribute <C>UndirectedSpanningTree</C> returns the same digraph as
     the attribute <C>UndirectedSpanningForest</C>.
 
@@ -2917,7 +2917,7 @@ gap> Length(M);
       either in <M>S</M> or an out-neighbour of a vertex in <M>S</M>. Such a
       set is <E>greedy</E>, if it is obtained by starting with an empty set
       <M>S</M> and repeatedly adding to <M>S</M> the least vertex that is not
-      in <M>S</M> and not and out-neighbour of <M>S</M>. <P/>
+      in <M>S</M> and not an out-neighbour of <M>S</M>. <P/>
 
       See also <Ref Oper="IsDigraphOutDominatingSet"/> for further information
       on dominating sets, and
@@ -2970,7 +2970,7 @@ gap> A := DigraphGreedyInDominatingSet(D);
 
     Vertex connectivity of small digraphs may be counterintuitive
     with respect to the notions of connectivity, as defined by
-    <Ref Prop="IsConnectedDigraph"/>, and biconnecivity, as defined by
+    <Ref Prop="IsConnectedDigraph"/>, and biconnectivity, as defined by
     <Ref Prop="IsBiconnectedDigraph"/>. Namely
     <List>
       <Item> the empty digraph is connected, but its vertex connectivity is 0;

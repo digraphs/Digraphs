@@ -30,7 +30,7 @@
       Label="for digraphs and homogeneous lists"/>,
     <Ref Oper="IsomorphismDigraphs" Label="for digraphs"/>, and
     <Ref Oper="IsomorphismDigraphs"
-      Label="for digraphs and homogeneous lists"/> are also valid.<P/>
+      Label="for digraphs and homogeneous lists"/> is also valid.<P/>
 
     It is also possible to compute the automorphism group of a specific digraph
     using both &NAUTY; and &BLISS; using <Ref Attr="NautyAutomorphismGroup"/>
@@ -54,7 +54,7 @@
 
     The attribute <Ref Attr="AutomorphismGroup" Label="for a digraph"/> and
     operation <Ref Oper="AutomorphismGroup" 
-      Label="for a digraph and a homogeneous list"/> returns
+      Label="for a digraph and a homogeneous list"/> return
     the value of either <C>BlissAutomorphismGroup</C> or <Ref
       Attr="NautyAutomorphismGroup"/>. These groups are, of course, equal but
     their generating sets may differ. <P/>
@@ -93,7 +93,7 @@ gap> Size(G);
 
     The attribute <Ref Attr="AutomorphismGroup" Label="for a digraph"/> and
     operation <Ref Oper="AutomorphismGroup" 
-      Label="for a digraph and a homogeneous list"/> returns
+      Label="for a digraph and a homogeneous list"/> return
     the value of either <C>NautyAutomorphismGroup</C> or  <Ref
       Attr="BlissAutomorphismGroup" Label="for a digraph"/>.
     These groups are, of course, equal but their generating sets may differ.<P/>
@@ -353,7 +353,7 @@ true
     <C>NautyCanonicalLabelling</C> returns a canonical labelling of the digraph
     <A>digraph</A> found using &NAUTY; by Brendan McKay and Adolfo Piperno.
     Note that the canonical labellings returned by &BLISS; and &NAUTY; are not
-    usually the same (and may depend of the version used).<P/>
+    usually the same (and may depend on the version used).<P/>
 
     <C>BlissCanonicalLabelling</C> can only be computed if <A>digraph</A> has
     no multiple edges; see <Ref Prop="IsMultiDigraph" />. <P/>
@@ -428,7 +428,7 @@ true]]></Example>
     Similarly, <C>NautyCanonicalLabelling</C> returns a canonical labelling of
     the digraph <A>digraph</A> found using &NAUTY; by Brendan McKay and Adolfo
     Piperno.  Note that the canonical labellings returned by &BLISS; and
-    &NAUTY; are not usually the same (and may depend of the version used).<P/>
+    &NAUTY; are not usually the same (and may depend on the version used).<P/>
 
     <C>BlissCanonicalLabelling</C> can only be computed if <A>digraph</A> has
     no multiple edges; see <Ref Prop="IsMultiDigraph" />. The canonical

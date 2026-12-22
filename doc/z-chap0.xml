@@ -74,7 +74,7 @@
     <M>E^1</M> together with functions <M>s, r: E^1 \to E^0</M>, called the
     <E>source</E> and <E>range</E>, respectively.
 
-    The source and range of an edge is respectively the values of <M>s, r</M> at
+    The source and range of an edge are respectively the values of <M>s, r</M> at
     that edge.
 
     An edge is called a <E>loop</E> if its source and range are the same.
@@ -87,7 +87,7 @@
     <M>e_i</M> has source <M>v_i</M> and range <M>v_{i+1}</M>. A <E>directed
       path</E> is a directed walk where no vertex (and hence no edge) is
     repeated.  A <E>directed circuit</E> is a directed walk where <M>v_1 =
-      v_n</M>, and a <E>directed cycle</E> is a directed circuit where where no
+      v_n</M>, and a <E>directed cycle</E> is a directed circuit where no
     vertex is repeated, except for <M>v_1 = v_n</M>.  <P/>
 
     The <E>length</E> of a directed walk <M>(v_1, e_1, v_2, e_2, ..., e_{n-1},

@@ -18,7 +18,7 @@
 
     If <A>digraph</A> is a multidigraph, then since &GRAPE; does not support
     multiple edges, the multiple edges will be reduced to a single edge in the
-    result. In order words, for a multidigraph this operation will return the
+    result. In other words, for a multidigraph this operation will return the
     same as <C>Graph(DigraphRemoveAllMultipleEdges(</C><A>digraph</A><C>))</C>.
 
     <Example><![CDATA[
@@ -134,7 +134,7 @@ true
     If <A>digraph</A> is an immutable Cayley graph of a group or semigroup with
     respect to a set of generators <C>gens</C> and <A>digraph</A> belongs to
     the category <Ref Filt="IsCayleyDigraph"/>, then
-    <C>GeneratorsOfCayleyDigraph</C> return the list of generators <C>gens</C>
+    <C>GeneratorsOfCayleyDigraph</C> returns the list of generators <C>gens</C>
     over which <A>digraph</A> is defined.
     <P/>
 

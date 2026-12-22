@@ -175,7 +175,7 @@ gap> DigraphOrbitReps(DigraphMutableCopy(D));
   </Returns>
   <Description>
     <C>DigraphStabilizer</C> returns the stabilizer of the vertex <A>v</A>
-    under of the action of the <Ref Attr="DigraphGroup"/> on the set of
+    under the action of the <Ref Attr="DigraphGroup"/> on the set of
     vertices of <A>digraph</A>.
 
     <Example><![CDATA[

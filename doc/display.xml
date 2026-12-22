@@ -18,7 +18,7 @@
       document and open this document, i.e. to splash it all over your monitor.<P/>
 
       The string <A>str</A> must correspond to a valid <C>dot</C> or
-      <C>LaTeX</C> text file and you must have have <C>GraphViz</C> and
+      <C>LaTeX</C> text file and you must have <C>GraphViz</C> and
       <C>pdflatex</C> installed on your computer.  For details about these file
       formats, see <URL>https://www.latex-project.org</URL> and
       <URL>https://www.graphviz.org</URL>.<P/>
@@ -41,7 +41,7 @@
         <Item>
           this should be a string representing the name of the directory in
           <C>path</C> where you want <C>Splash</C> to do its work. This function
-          will create this directory if does not already exist. <P/>
+          will create this directory if it does not already exist. <P/>
 
           The default value of this option is <C>"tmp.viz"</C> if the option
           <C>path</C> is present, and the result of
@@ -115,25 +115,25 @@ gap> Splash(DotDigraph(RandomDigraph(4)));
       of the edge.<P/>
 
       <C>DotColoredDigraph</C> differs from <C>DotDigraph</C> only in
-      that the values in given in the two lists are used to color the vertices and
+      that the values given in the two lists are used to color the vertices and
       edges of the graph when displayed. The list for vertex colours should be
       a list of length equal to the number of vertices, containing strings that
       are accepted by the graphviz software, which is the one used for graph
       representation. The list for edge colours should be a list of lists
-      with the same shape of the outneighbours of the digraph that contains strings 
+      with the same shape as the outneighbours of the digraph that contains strings 
       that correspond to colours accepted by the graphviz software. If the lists 
       are not the appropriate size, or have holes then the function will return
       an error.<P/>
 
       <C>DotColoredEdgeLabelledDigraph</C> differs from <C>DotColoredDigraph</C>
-      only in that the values given in the third list <A>labels</A> is used to
+      only in that the values given in the third list <A>labels</A> are used to
       label the edges of the graph when displayed. The list <A>labels</A> should
       be a list of equal length to the lists for vertex and edge colours. If the
       lists are not the appropriate size, or have holes, then the function will
       return an error.<P/>
 
       <C>DotVertexColoredDigraph</C> differs from <C>DotDigraph</C> only in
-      that the values in given in the list are used to color the vertices
+      that the values given in the list are used to color the vertices
       of the graph when displayed. The list for vertex colours should be
       a list of length equal to the number of vertices, containing strings that
       are accepted by the graphviz software, which is the one used for graph
@@ -141,9 +141,9 @@ gap> Splash(DotDigraph(RandomDigraph(4)));
       then the function will return an error.<P/>
 
       <C>DotEdgeColoredDigraph</C> differs from <C>DotDigraph</C> only in
-      that the values in given in the list are used to color the vertices and
+      that the values given in the list are used to color the vertices and
       edges of the graph when displayed. The list for edge colours should be a list
-      of lists with the same shape of the outneighbours of the digraph that contains
+      of lists with the same shape as the outneighbours of the digraph that contains
       strings that correspond to colours accepted by the graphviz software. If the 
       list is not the appropriate size, or has holes then the function will return
       an error.<P/>
@@ -153,7 +153,7 @@ gap> Splash(DotDigraph(RandomDigraph(4)));
       the vertices in the produced picture rather than the numbers <C>1</C> to
       the number of vertices of the digraph. <P/>
 
-      The output is in <C>dot</C> format (also known as <C>GraphViz</C>)
+      The output is in <C>dot</C> (also known as <C>GraphViz</C>)
       format. For details about this file format, and information about how to
       display or edit this format see <URL>https://www.graphviz.org</URL>. <P/>
 
@@ -299,13 +299,13 @@ gap> FileString(filename, DotDigraph(D));
       a list of length equal to the number of vertices, containing strings that
       are accepted by the graphviz software, which is the one used for graph
       representation.  The list for edge colours should be a list of lists
-      with the same shape of the outneighbours of the digraph that contains strings 
+      with the same shape as the outneighbours of the digraph that contains strings 
       that correspond to colours accepted by the graphviz software.
       If the list is not the appropriate size, or has holes then the function
       will return an error.  <P/>
 
       The function <C>DotSymmetricVertexColoredDigraph</C> differs from <C>DotDigraph</C>
-      only in that the values in given in the list is used to color the vertices
+      only in that the values given in the list are used to color the vertices
       of the graph when displayed. The list for vertex colours should be
       a list of length equal to the number of vertices, containing strings that
       are accepted by the graphviz software, which is the one used for graph
@@ -315,7 +315,7 @@ gap> FileString(filename, DotDigraph(D));
       The function <C>DotSymmetricEdgeColoredDigraph</C> differs from <C>DotDigraph</C>
       only in that the values given in the list are used to color the edges
       of the graph when displayed. The list for edge colours should be
-      a list of lists with the same shape of the outneighbours, containing strings that
+      a list of lists with the same shape as the outneighbours, containing strings that
       are accepted by the graphviz software, which is the one used for graph
       representation. If the list is not the appropriate size, or has holes 
       then the function will return an error.  <P/>

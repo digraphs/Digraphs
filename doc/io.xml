@@ -32,7 +32,7 @@
 	allowed is <M> 2^{36} - 1 </M>. The format consists of two parts. The
 	first part uses one to eight bytes to store the number of vertices.
 	And the second part only stores information about the edges.
-	Therefore, the <E> Sparse6 </E> format return a more compact encoding
+	Therefore, the <E> Sparse6 </E> format returns a more compact encoding
 	then <E> Graph6 </E> for sparse graph, i.e.  graphs where the number
 	of edges is much less than the number of vertices squared. Sparse6 can
   faithfully encode any symmetric digraph.  For a more
@@ -52,7 +52,7 @@
       <Item>
 	<E>DiSparse6</E> is a new format based on <E> Sparse6 </E>, but
 	designed for digraphs. In this format the list of edges is
-	partitioned into increasing and decreasing edges, depending whether the
+	partitioned into increasing and decreasing edges, depending on whether the
 	edge has its source bigger than the range. Then both sets of edges are
 	written separately in <E> Sparse6 </E> format with a separation symbol
 	in between. Any digraph can be properly encoded with a DiSparse6
@@ -316,7 +316,7 @@ gap> DigraphFromDiSparse6String(".CaWBGA?b");
     <A>decoder</A> to decode the digraphs contained in <A>filename</A>. <P/>
     
     If the optional argument <A>decoder</A> is not specified, then
-    <C>ReadDigraphs</C> will deduce which decoder to use based the file
+    <C>ReadDigraphs</C> will deduce which decoder to use based on the file
     extension; see <Ref Subsect="EncodingFormats" Style="Number"/>. <P/>
 
     If the optional argument <A>n</A> is specified, then <C>ReadDigraphs</C>
@@ -558,7 +558,7 @@ gap> ReadPlainTextDigraph(filename, ",", 1, ['/', '%']);
       </Item>
       <Item>
         A line beginning with <C>p</C> defines the numbers of vertices and edges
-        the digraph.  This line has the format <C>p edge &lt;nr_vertices&gt;
+        of the digraph.  This line has the format <C>p edge &lt;nr_vertices&gt;
           &lt;nr_edges&gt;</C>, where <C>&lt;nr_vertices&gt;</C> and
         <C>&lt;nr_edges&gt;</C> are replaced by the relevant integers. There
         must be exactly one such line in the file, and it must occur before any
@@ -662,7 +662,7 @@ gap> OutNeighbours(gr);
     possible edges are encoded one-by-one. <P/>
 
     In particular, note that there exists no edge <C>[i, j]</C> if <M>j \leq
-      i</M>.  In order words, the digraph will be topologically sorted.
+      i</M>.  In other words, the digraph will be topologically sorted.
 
     <Example><![CDATA[
 gap> gr := AdjacencyMatrixUpperTriangleLineDecoder("100001");

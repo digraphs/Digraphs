@@ -602,7 +602,7 @@ false
 
     A <E>directed tree</E> is an acyclic digraph with precisely one source,
     without multiple edges, and such that no two vertices share an
-    out-neighbour.  See and <Ref Attr="IsAcyclicDigraph"/> and
+    out-neighbour.  See <Ref Attr="IsAcyclicDigraph"/> and
     <Ref Attr="DigraphSources"/> for more information about these terms. <P/>
 
     A <E>directed forest</E> is a digraph with at least one vertex,
@@ -920,7 +920,7 @@ true
     composition.
     <P/>
 
-    This function implements the algorithm for cograph recogntition given in
+    This function implements the algorithm for cograph recognition given in
     <Cite Key="HP05"/>.
     <P/>
 
@@ -1022,7 +1022,7 @@ true
     Note the empty digraphs on 0 and 1 vertices are considered to be
     Hamiltonian.<P/>
 
-    The method used in this operation has the worst case complexity as
+    The method used in this operation has the same worst case complexity as
     <Ref Oper="DigraphMonomorphism"/>.
     <P/>
 
@@ -1058,8 +1058,7 @@ true
     This property is <K>true</K> if there is an integer <C>n</C> such that
     for every vertex <C>v</C> of digraph <A>digraph</A> there are exactly
     <C>n</C> edges starting and terminating at <C>v</C>. In other words,
-    the property is <K>true</K> if <A>digraph</A> is both in-regular and
-    and out-regular.
+    the property is <K>true</K> if <A>digraph</A> is both in-regular and out-regular.
 
     See also <Ref Prop="IsInRegularDigraph"/> and
     <Ref Prop="IsOutRegularDigraph"/>.
@@ -1295,7 +1294,7 @@ gap> DigraphEdges(gr2);
     of the Floyd-Warshall algorithm, and have complexity <M>O(n^3)</M>.
 
     However for digraphs which are topologically sortable
-    [<Ref Attr="DigraphTopologicalSort"/>], then methods with
+    [<Ref Attr="DigraphTopologicalSort"/>], methods with
     complexity <M>O(m + n + m \cdot n)</M> will be used when appropriate.
     <P/>
 
