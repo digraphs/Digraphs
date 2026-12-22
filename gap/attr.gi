@@ -15,7 +15,7 @@ InstallGlobalFunction(OutNeighbors, OutNeighbours);
 
 # The next method is (yet another) DFS which simultaneously computes:
 # 1. *articulation points* as described in
-#   https://www.eecs.wsu.edu/~holder/courses/CptS223/spr08/slides/graphapps.pdf
+#   https://web.archive.org/web/20190915163616/https://www.eecs.wsu.edu/~holder/courses/CptS223/spr08/slides/graphapps.pdf
 # 2. *bridges* as described in https://stackoverflow.com/q/28917290/
 #   (this is a minor adaption of the algorithm described in point 1).
 # 3. a *strong orientation* as alluded to somewhere on the internet that I can
