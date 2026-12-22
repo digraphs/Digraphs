@@ -329,9 +329,9 @@ gap> D := DigraphByAdjacencyMatrix(IsMutableDigraph,
   <Description>
     &STANDARD_FILT_TEXT;
 
-    If <A>list</A> is list of pairs of positive integers, then this function
+    If <A>list</A> is a list of pairs of positive integers, then this function
     returns the digraph with the minimum number of vertices <C>m</C> such that
-    its list equal <A>list</A>.<P/>
+    its list equals <A>list</A>.<P/>
 
     If the optional second argument <A>n</A> is a positive integer with
     <C><A>n</A> >= m</C> (with <C>m</C> defined as above),
@@ -861,7 +861,7 @@ gap> RandomTournament(IsMutableDigraph, 10);
   <Description>
     &STANDARD_FILT_TEXT;
 
-    If <A>n</A> is a positive integer, this function return a random lattice
+    If <A>n</A> is a positive integer, this function returns a random lattice
     with <C>m</C> vertices, where it is guaranteed that <C>m</C> is between
     <A>n</A> and <C>2 * <A>n</A></C>. See <Ref Prop="IsLatticeDigraph"/>. <P/>
     <Log><![CDATA[

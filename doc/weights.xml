@@ -350,7 +350,7 @@ gap> DigraphMinimumCut(g, 1, 3);
 <#GAPDoc Label="DigraphMinimumCutSet">
 <ManSection>
   <Attr Name="DigraphMinimumCutSet" Arg="digraph, s, t"/>
-  <Returns>A list of lists integers.</Returns>
+  <Returns>A list of lists of integers.</Returns>
   <Description>
     If <A>digraph</A> is an edge-weighted digraph with distinct vertices <A>s</A>
     and <A>t</A>, this function returns a list of lists of integers representing the

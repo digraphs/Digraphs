@@ -188,8 +188,8 @@ gap> DigraphEdgeLabel(D, 1, 2);
     arbitrary &GAP; objects such that <C>list[i][j]</C> is the label on the edge
     from vertex <C>i</C> to the vertex <C>OutNeighbours(digraph>[i][j]</C>.
 
-    Alternatively <C>SetDigraphEdgeLabels</C> can be called with binary function
-    <A>func</A> that as its second argument that when passed two vertices <C>i</C>
+    Alternatively <C>SetDigraphEdgeLabels</C> can be called with a binary function
+    <A>func</A> as its second argument that when passed two vertices <C>i</C>
     and <C>j</C> returns the label for the edge between vertex <C>i</C> and vertex
     <C>j</C>. <P/>
 

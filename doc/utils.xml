@@ -69,7 +69,7 @@
   <Func Name="DigraphsTestInstall" Arg=""/>
   <Returns><K>true</K> or <K>false</K>.</Returns>
   <Description>
-    This function can be called without arguments to test your installation of
+    This function can be called without arguments to test that your installation of
     &Digraphs; is working correctly. These tests should take no more than a
     few seconds to complete.  To test more comprehensively that
     &Digraphs; is working correctly, use <Ref Func="DigraphsTestStandard"/>.

@@ -70,7 +70,7 @@
       <Item>
         This argument should be a positive integer or <K>fail</K>. <P/>
 
-        If <A>hint</A> is a positive integer, then only homorphisms of rank
+        If <A>hint</A> is a positive integer, then only homomorphisms of rank
         <A>hint</A> are found.<P/>
 
         If <A>hint</A> is <K>fail</K>, then no restriction is put on the rank
@@ -105,7 +105,7 @@
         attempt to find homomorphisms mapping <C>1</C> to <C>1</C>, and if
         there are no such homomorphisms with image set equal to <A>image</A>,
         then no homomorphisms will be returned (even if there is a homomorphism
-        from <A>D1</A> to <A>D2</A> mapping <C>1</C> to <C>2</C>). To ensure that
+        from <A>D1</A> to <A>D2</A> mapping <C>1</C> to <C>2</C>). To ensure
         that <B>all</B> homomorphisms with image set equal to <A>image</A> are
         considered it is necessary for the last argument <A>aut_grp</A> to be
         the trivial permutation group.
@@ -115,7 +115,7 @@
       <Item>
         This argument should be a partial map from <A>D1</A> to <A>D2</A>,
         that is, a (not necessarily dense) list of vertices of the digraph
-        <A>D2</A> of length no greater than the number vertices in the digraph
+        <A>D2</A> of length no greater than the number of vertices in the digraph
         <A>D1</A>. <C>HomomorphismDigraphsFinder</C> only finds homomorphisms
         extending <A>partial_map</A> (if any).
       </Item>
@@ -151,7 +151,7 @@
         The optional argument <A>aut_grp</A> should be a subgroup of the
         automorphism group of <A>D2</A>. This function returns unique
         representatives of the homomorphisms found up to right multiplication
-        by <A>aut_grp</A>. If this argument is not specific, it defaults to the
+        by <A>aut_grp</A>. If this argument is not specified, it defaults to the
         full automorphism group of <A>D2</A>, which may be costly to calculate.
       </Item>
     </List>
@@ -724,7 +724,7 @@ gap> EmbeddingsDigraphs(D1, D2);
     If <A>col1</A> and <A>col2</A>, or <A>col</A>, are given, then they must
     represent vertex colourings; see
     <Ref Oper="AutomorphismGroup" Label="for a digraph and a homogeneous list"/>
-    for details of the permissible values for these argument. The
+    for details of the permissible values for these arguments. The
     homomorphism must then also have the property:
 
     <List>
@@ -783,7 +783,7 @@ true]]></Example>
   <Returns><K>true</K> or <K>false</K>.</Returns>
   <Description>
     <C>IsDigraphEmbedding</C> returns <K>true</K> if the permutation
-    or transformation <A>x</A> is a embedding of the digraph
+    or transformation <A>x</A> is an embedding of the digraph
     <A>src</A> into the digraph <A>ran</A>, while respecting the colourings
     <A>col1</A> and <A>col2</A> if given.
     <P/>
@@ -1001,7 +1001,7 @@ fail
   <Returns><K>true</K> or <K>false</K>.</Returns>
 
   <Description>
-    Each of the function described in this section (except
+    Each of the functions described in this section (except
     <C>IsLatticeEndomorphism</C>) takes a pair of digraphs <A>L1</A> and
     <A>L2</A>, and a transformation <A>map</A>, returning <K>true</K> if
     <A>map</A> is a <E>lattice homomorphism</E> from <A>L1</A> to <A>L2</A>,
@@ -1031,7 +1031,7 @@ fail
     <P/>
 
     <C>IsLatticeEndomorphism</C> returns <K>true</K> if the permutation
-    or transformation <A>map</A> is an lattice endomorphism of the
+    or transformation <A>map</A> is a lattice endomorphism of the
     lattice digraph <A>L</A>.
 
     <Example><![CDATA[

@@ -16,7 +16,7 @@
     If <A>D</A> is a tournament, then this operation returns a list of the
     <A>n</A>-kings in the tournament (see <Ref Oper="DigraphIsKing"/>).<P/>
 
-    If <A>D</A> is not tournament, then an error is given
+    If <A>D</A> is not a tournament, then an error is given
     (see <Ref Prop="IsTournament"/>).
 
     If the tournament contains a source, then the source is the only 2-king
@@ -1013,7 +1013,7 @@ gap> DigraphConnectedComponent(D, 4);
 
     A partition of the vertices of <A>digraph</A> is a list of non-empty
     disjoint lists, such that the union of all the sub-lists is equal
-    to vertex set of <A>digraph</A>. In particular, each vertex must appear
+    to the vertex set of <A>digraph</A>. In particular, each vertex must appear
     in precisely one sub-list.
     <P/>
 
@@ -1262,7 +1262,7 @@ true
     <P/>
 
     More specifically, for a collection of digraphs <A>D1</A>, <A>D2</A>,
-    <C>...</C>, the disjoint union with have
+    <C>...</C>, the disjoint union will have
     <C>DigraphNrVertices(</C><A>D1</A><C>)</C> <C>+</C>
     <C>DigraphNrVertices(</C><A>D2</A><C>)</C> <C>+</C> <C>...</C> vertices.
     The edges of <A>D1</A> will remain unchanged, whilst the edges of the
@@ -1521,7 +1521,7 @@ false
     <P/>
 
     This function returns an error if <A>root</A>, or any vertex in <A>list</A>,
-    is not a vertices of <A>digraph</A>.
+    is not a vertex of <A>digraph</A>.
 
 <Example><![CDATA[
 gap> D := CompleteDigraph(5);
@@ -1584,11 +1584,11 @@ gap> VerticesReachableFrom(D, [3, 4]);
       </Item>
       <Item>
         <C>a</C> is the list of positive integers <M>[a_1, a_2, ..., a_{n-1}]</M>
-        where for each each <M>i &lt; n</M>, <M>a_i</M> is the position of
+        where for each <M>i &lt; n</M>, <M>a_i</M> is the position of
         <M>v_{i+1}</M> in
         <C>OutNeighboursOfVertex(</C><A>digraph</A><C>,</C><M>v_i</M><C>)</C>
         corresponding to the edge <M>e_i</M>.  This can be useful if the
-        position of a vertex in a list of out-neighours is significant, for
+        position of a vertex in a list of out-neighbours is significant, for
         example in orbit digraphs.
       </Item>
     </List>
@@ -2011,7 +2011,7 @@ rec( idom := [ 2, fail, 2, 2, 2 ], preorder := [ 2, 1, 3, 4, 5 ] )
     returns <K>true</K> if <A>list</A> is an out-dominating set of <A>digraph</A>.
     Similarly, the operation <C>IsDigraphInDominatingSet</C> returns <K>true</K>
     if <A>list</A> is an in-dominating set of <A>digraph</A>.
-    Otherwise, each of these operations return <K>false</K>.
+    Otherwise, each of these operations returns <K>false</K>.
     <P/>
 
     An <E>out-dominating set</E> of <A>digraph</A> is a subset <M>S</M> of
@@ -2057,13 +2057,13 @@ false
   <Description>
       <C>DigraphGreedyOutDominatingSet</C> returns the unique <E>greedy
       out-dominating set</E> of <A>digraph</A> with respect to the ordering
-      that the list <A>order</A> induced on the vertices in
+      that the list <A>order</A> induces on the vertices in
       <A>digraph</A>. An <E>out-dominating set</E> is a subset <M>S</M> of
       vertices of <A>digraph</A> such that every vertex of <A>digraph</A> is
       either in <M>S</M> or an out-neighbour of a vertex in <M>S</M>. Such a
       set is <E>greedy</E>, if it is obtained by starting with an empty set
       <M>S</M> and repeatedly adding to <M>S</M> the least (with respect to the
-      ordering <A>order</A>) vertex that is not in <M>S</M> and not and
+      ordering <A>order</A>) vertex that is not in <M>S</M> and not an
       out-neighbour of <M>S</M>. <P/>
 
       See also <Ref Oper="IsDigraphOutDominatingSet"/>
@@ -2102,7 +2102,7 @@ gap> DigraphGreedyInDominatingSet(D, [5, 1, 3, 4, 2]);
     <Description>
     If the first argument is a partial order digraph <Ref
     Prop="IsPartialOrderDigraph"/> then these operations return the meet, or
-    the join, of the two input vertices. If the meet (or join) is does not
+    the join, of the two input vertices. If the meet (or join) does not
     exist then <K>fail</K> is returned. The meet (or join) is guaranteed to
     exist when the first argument satisfies
     <Ref Prop="IsMeetSemilatticeDigraph"/>  (or
@@ -2145,7 +2145,7 @@ fail
     smallest symmetric loopless digraph <C>C</C> with no multiple edges on the
     vertices of <A>digraph</A> that contains all the edges of <A>digraph</A>
     and satisfies the property that the sum of the degrees of every two
-    non-adjacenct vertices in <C>C</C> is less than <A>k</A>. See <Ref
+    non-adjacent vertices in <C>C</C> is less than <A>k</A>. See <Ref
     Prop="IsSymmetricDigraph"/>, <Ref Prop="DigraphHasLoops"/>, <Ref
     Prop="IsMultiDigraph"/>, and <Ref Oper="OutDegreeOfVertex"/>. <P/>
 
@@ -2175,7 +2175,7 @@ true
   <Description>
     If <A>edge</A> is a pair of vertices of <A>digraph</A>, or <A>src</A> and
     <A>ran</A> are vertices of <A>digraph</A>, where <A>ran</A> &lt;&gt; <A>src</A>, 
-    then then this operation merges the two vertices of the edge given into one. 
+    then this operation merges the two vertices of the edge given into one. 
     Edges incident to <A>src</A> and <A>ran</A> will now be incident to <C>v</C>, 
     the new vertex, with their direction preserved. <P/>
     
@@ -2229,7 +2229,7 @@ gap> DigraphVertexLabels(D);
     matching, <C>IsMaximumMatching</C> returns <K>true</K> if <A>list</A> is a
     maximum matching and <C>IsPerfectMatching</C> returns <K>true</K> if 
     <A>list</A> is a perfect, matching of <A>digraph</A>, respectively.  
-    Otherwise, each of these operations return <K>false</K>.
+    Otherwise, each of these operations returns <K>false</K>.
     <P/>
 
     A <E>matching</E> <C>M</C> of a digraph <A>digraph</A> is a subset of the
@@ -2400,7 +2400,7 @@ gap> ModularProduct(NullDigraph(0), CompleteDigraph(10));
   <A>D1</A> and <C>V2</C> is the vertex set of <A>D2</A> (a vertex
   <C>[a, b]</C> has label <C>(a - 1) * |V2| + b</C> in the  output). There is
   an edge from <C>[a, b]</C> to <C>[c, d]</C> when at least one of the
-  following three conditions are satisfied:
+  following three conditions is satisfied:
   <List>
     <Item>
       The vertices <C>a</C> and <C>c</C> of <A>D1</A> are equal and there is
@@ -2451,7 +2451,7 @@ gap> StrongProduct(DigraphSymmetricClosure(ChainDigraph(3)),
   <A>D1</A> and <C>V2</C> is the vertex set of <A>D2</A> (a vertex
   <C>[a, b]</C> has label <C>(a - 1) * |V2| + b</C> in the  output). There is
   an edge from <C>[a, b]</C> to <C>[c, d]</C> when at least one of the
-  following two conditions are satisfied:
+  following two conditions is satisfied:
   <List>
     <Item>
       There is an edge from <C>a</C> to <C>c</C> in <A>D1</A>.
@@ -2555,7 +2555,7 @@ gap> OutNeighbours(D1);
   <A>D1</A> and <C>V2</C> is the vertex set of <A>D2</A> (a vertex
   <C>[a, b]</C> has label <C>(a - 1) * |V2| + b</C> in the  output). There is
   an edge from <C>[a, b]</C> to <C>[c, d]</C> when at least one of the
-  following two conditions are satisfied:
+  following two conditions is satisfied:
   <List>
     <Item>
       There is an edge from <C>a</C> to <C>c</C> in <A>D1</A>.
@@ -2602,11 +2602,11 @@ gap> LexicographicProduct(NullDigraph(0), CompleteDigraph(10));
       </Item>
       <Item>
         <A>a</A> is the list of positive integers <M>[a_1, a_2, ..., a_{n-1}]</M>
-        where for each each <M>i &lt; n</M>, <M>a_i</M> is the position of
+        where for each <M>i &lt; n</M>, <M>a_i</M> is the position of
         <M>v_{i+1}</M> in
         <C>OutNeighboursOfVertex(</C><A>D</A><C>,</C><M>v_i</M><C>)</C>
         corresponding to the edge <M>e_i</M>.  This can be useful if the
-        position of a vertex in a list of out-neighours is significant, for
+        position of a vertex in a list of out-neighbours is significant, for
         example in orbit digraphs.
       </Item>
     </List>
@@ -2642,25 +2642,25 @@ true
   <Description>
     If <A>digraph</A> is a symmetric loopless digraph with no multiple edges, then
     <C>DigraphCycleBasis</C> calculates the <E>fundamental cycle basis</E> of
-    <A>digraph</A> and returns a list of edges and a list of a basis vectors.
+    <A>digraph</A> and returns a list of edges and a list of basis vectors.
     If <A>digraph</A> contains a loop, this function will return an error. If <A>digraph</A>
     is a multi-digraph, then multiple edges incident to the same vertices are treated as a single edge by this function.
     See <Ref Prop="IsSymmetricDigraph"/>, <Ref Prop="DigraphHasLoops"/>, and <Ref
     Prop="IsMultiDigraph"/>.
-    The first list returned contains the out-neighours that provide the ordering 
+    The first list returned contains the out-neighbours that provide the ordering 
     on the edges with the symmetric edges appearing only once;
     these are the same as <E>OutNeighbours(MaximalAntiSymmetricSubdigraph(G))</E>. 
     See <Ref Oper="MaximalAntiSymmetricSubdigraph"/> 
     <Ref Oper="OutNeighbours"/>.
     The second list returned contains the basis vectors of the cycle space of the
-    digraph. These vectors belongs to <M>(GF(2))^m</M> where <M>m</M> is the 
+    digraph. These vectors belong to <M>(GF(2))^m</M> where <M>m</M> is the 
     length of the list of edges.<P/>
 
     A graph is <E>eulerian</E> if every vertex has an even degree. A <E>cycle
     space</E> of a graph is a subspace of <M>(GF(2))^m</M> representing the set 
     of all <E>eulerian</E> subgraphs without isolated vertices. 
     An eulerian subgraph without isolated vertices can be uniquely
-    identified using the edges that is contains. Therefore, given some ordering
+    identified using the edges that it contains. Therefore, given some ordering
     on the edges of the graph, a subgraph can be represented by a vector in
     <M>(GF(2))^m</M> where the <M>i</M>-th entry is <M>1</M> if the <M>i</M>-th edge
     is in the subgraph and <M>0</M> otherwise. In this function, the ordering of the

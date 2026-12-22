@@ -39,7 +39,7 @@ gap> EmptyDigraph(IsMutableDigraph, 10);
   <Returns>A digraph.</Returns>
   <Description>
     A complete bipartite digraph is a digraph whose vertices
-    can be partitioned into two non-empty vertex sets, such there exists
+    can be partitioned into two non-empty vertex sets, such that there exists
     a unique edge with source <C>i</C> and range <C>j</C> if and only if
     <C>i</C> and <C>j</C> lie in different vertex sets. <P/>
 
@@ -776,7 +776,7 @@ ents of size 5>
 
     <Q>An <C>(<A>n</A>,<A>k</A>)</C>-banana tree,
     as defined by Chen et al. (1997), is a graph obtained by
-    connecting one leaf of each of <A>n</A> copies of an <A>k</A>-star graph
+    connecting one leaf of each of <A>n</A> copies of a <A>k</A>-star graph
     with a single root vertex that is distinct from all the stars.</Q>
     <P/>
 
@@ -785,7 +785,7 @@ ents of size 5>
     the <C>m</C>th star is on the vertices
     <C>[((m - 1) * n) + 2 .. (m * n) + 1]</C>,
     with the first of these being the 'centre' of the star,
-    and the second being the 'leaf' adjacent <C>1</C>. <P/>
+    and the second being the 'leaf' adjacent to <C>1</C>. <P/>
 
     See also <Ref Oper="StarGraph"/> and <Ref Prop="IsUndirectedTree"/>. <P/>
 
@@ -1165,7 +1165,7 @@ true]]></Example>
   <Oper Name="HanoiGraph" Arg="[filt, ]n"/>
   <Returns>A digraph.</Returns>
   <Description>
-    If <A>n</A> is positive integer then this operation returns the <A>n</A>th
+    If <A>n</A> is a positive integer then this operation returns the <A>n</A>th
     <E>Hanoi graph</E>. The Hanoi graph's vertices represent the possible states
      of the 'Tower of Hanoi' puzzle on three 'towers', while its edges represent
      possible moves. The Hanoi graph has <C>3^<A>n</A></C> vertices, and
@@ -1258,7 +1258,7 @@ f size 16>
 
     The Keller graphs were constructed with the intention of finding
     counterexamples to Keller's conjecture
-    (<URL>https://mathworld.wolfram.com/KellersConjecture.html</URL>), and has
+    (<URL>https://mathworld.wolfram.com/KellersConjecture.html</URL>), and have
     been used since for testing maximum clique algorithms.<P/>
 
     If <A>n</A> is 1 then the graph is empty, for <A>n</A> greater than 1 the
@@ -1328,11 +1328,11 @@ gap> CliqueNumber(D);
   <Description>
     If <A>n</A> is an integer greater than 0, then this operation returns the
     <A>n</A>th <E>Lindgren-Sousselier graph</E>, an infinite family of
-    hyophamiltonian graphs - a graph that is non-Hamiltonian but removing
+    hypohamiltonian graphs - a graph that is non-Hamiltonian but removing
     any vector gives a Hamiltonian graph. The graph has <C>6<A>n</A>+4</C>
     vertices and <C>15 + 10(<A>n</A>-1)</C> undirected edges. The first
     Lindgren-Sousselier graph is the Petersen graph, and is in fact the smallest
-    hyophamiltonian graph.<P/>
+    hypohamiltonian graph.<P/>
 
     See <URL>https://mathworld.wolfram.com/HypohamiltonianGraph.html</URL>
     for further details.<P/>
@@ -1485,7 +1485,7 @@ gap> D := PathGraph(12);
   <Oper Name="PermutationStarGraph" Arg="[filt, ]n, k"/>
   <Returns>A digraph.</Returns>
   <Description>
-    If <A>n</A> is an integer at greater than 0 and <A>k</A> is an integer
+    If <A>n</A> is an integer greater than 0 and <A>k</A> is an integer
     greater than 1, and <A>k</A> less than or equal to <A>n</A>, then this
     operation returns the <C>(<A>n</A>, <A>k</A>)</C>-th <E>permutation star
     graph</E>. The vertices of the graph are given by the <A>k</A>-length
@@ -1497,7 +1497,7 @@ gap> D := PathGraph(12);
     <C><A>n</A>! / (<A>n</A> - <A>k</A>)!</C> vertices.<P/>
 
     The permutation star graph is regular and vertex transitive. It has diameter
-    <C>2<A>k</A> - 1</C> if <A>k</A> less than or equal to <C>Int(<A>n</A> /
+    <C>2<A>k</A> - 1</C> if <A>k</A> is less than or equal to <C>Int(<A>n</A> /
     2)</C>, and diameter <C>Int((<A>n</A> - 1) / 2) + <A>k</A></C> if
     <C><A>k</A> >= Int(<A>n</A> / 2) + 1</C>.<P/>
 
